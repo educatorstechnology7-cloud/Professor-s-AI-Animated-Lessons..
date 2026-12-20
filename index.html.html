@@ -1,0 +1,3575 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>გამოიცანი თანამედროვე ლიდერი და მკვლევარი</title>
+  <style>
+    /* ===== დიზაინის ცვლადები და თემა ===== */
+    :root {
+      --bg-main: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f8;
+      --navy: #14213d;
+      --navy-light: #223663;
+      --accent: #0f766e;
+      --accent-light: #e6f6f4;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --text-main: #1e293b;
+      --text-muted: #5b667a;
+      --border: #d9e1ee;
+      --shadow-sm: 0 2px 10px rgba(20, 33, 61, 0.06);
+      --shadow-md: 0 10px 28px rgba(20, 33, 61, 0.1);
+      --shadow-lg: 0 18px 42px rgba(20, 33, 61, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: 'Noto Sans Georgian', 'Sylfaen', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(rgba(15, 118, 110, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(20, 33, 61, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== სათაური და ნავიგაცია ===== */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 1.25rem 1.5rem 0;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0d9488 0%, #38bdf8 100%);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: 0.15px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .status-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      font-family: var(--font);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 12px 12px 0 0;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-main);
+      color: var(--navy);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ===== მთავარი კონტეინერი ===== */
+    main {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== ბარათები და ღილაკები ===== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 1.75rem;
+    }
+
+    .btn {
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 0.72rem 1.3rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(20, 33, 61, 0.2);
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, #0d9488 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+    .btn-accent:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #f59e0b 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.24);
+    }
+    .btn-gold:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+    }
+    .btn-outline:hover {
+      background: var(--bg-soft);
+      border-color: var(--navy);
+    }
+
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* ===== საწყისი ეკრანი (Quiz Intro) ===== */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .intro-title {
+      font-size: 1.95rem;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+
+    .intro-title span { color: var(--accent); }
+
+    .intro-desc {
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+      font-size: 0.98rem;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .form-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    /* ===== ქვიზის ინტერფეისი ===== */
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .meta-badge {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #dde4ef;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent) 0%, #0284c7 100%);
+      transition: width 0.35s ease;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .portrait-frame {
+      background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+      border: 5px solid #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .portrait-media {
+      width: 100%;
+      aspect-ratio: 13 / 14;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-media svg,
+    .portrait-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .clue-tag {
+      margin-top: 0.75rem;
+      background: rgba(20, 33, 61, 0.06);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.84rem;
+      color: var(--navy);
+      font-style: italic;
+    }
+
+    .field-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .speaker-banner {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2f8 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .question-text {
+      font-size: 1.32rem;
+      color: var(--navy);
+      line-height: 1.38;
+      margin-bottom: 1.25rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f0fdfa;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-btn.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .option-btn:disabled { cursor: default; opacity: 0.92; }
+
+    .fact-box {
+      display: none;
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .fact-box.correct-box { border-left-color: var(--success); background: var(--success-light); }
+    .fact-box.wrong-box { border-left-color: var(--danger); background: var(--danger-light); }
+
+    .fact-box h4 { font-size: 0.98rem; margin-bottom: 0.35rem; color: var(--navy); }
+    .fact-box p { font-size: 0.9rem; color: var(--text-main); }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1.25rem;
+    }
+
+    /* ===== შედეგების ეკრანი + AI ანალიზი ===== */
+    .result-hero {
+      text-align: center;
+      padding: 1.25rem 1rem 1.75rem;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-medal {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488 0%, #38bdf8 100%);
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1rem;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.3);
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .stat-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--navy); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+    .ai-panel {
+      background: linear-gradient(135deg, #f0fdfa 0%, #f1f5f9 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .ai-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--navy) 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .ai-title-tag {
+      display: inline-block;
+      background: var(--gold-light);
+      color: #92400e;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .ai-subbox {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .ai-subbox h5 { color: var(--navy); margin-bottom: 0.35rem; font-size: 0.9rem; }
+
+    /* ===== შეფასების ბანკი ===== */
+    .bank-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-group {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .score-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .score-high { background: var(--success-light); color: var(--success); }
+    .score-mid { background: var(--gold-light); color: #92400e; }
+    .score-low { background: var(--danger-light); color: var(--danger); }
+
+    /* ===== გალერეა / ბიოგრაფიები ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .bio-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .bio-portrait {
+      background: #0f172a;
+      aspect-ratio: 13 / 12;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bio-portrait svg,
+    .bio-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bio-body {
+      padding: 1.15rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .bio-body h3 { color: var(--navy); font-size: 1.08rem; }
+    .bio-role { font-size: 0.82rem; color: var(--gold); font-weight: 700; }
+    .bio-body p { font-size: 0.86rem; color: var(--text-muted); flex: 1; }
+
+    .upload-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+
+    .file-input-hidden { display: none; }
+
+    /* ===== მოდალი ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 33, 61, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 600px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #e9eef6;
+    }
+
+    @media (max-width: 860px) {
+      .intro-grid, .quiz-layout, .ai-grid { grid-template-columns: 1fr; }
+      .portrait-frame { max-width: 320px; margin: 0 auto; }
+      .result-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .intro-title { font-size: 1.5rem; }
+      header { padding: 1rem 1rem 0; }
+      main { padding: 1.25rem 0.9rem 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- სათაური და ნავიგაცია -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon">🔬</div>
+          <div>
+            <h1>გამოიცანი თანამედროვე ლიდერი და მკვლევარი</h1>
+            <p>ქართველი და საერთაშორისო ექსპერტები • კიბერუსაფრთხოება, სამართალი, AI, კლიმატი, რობოტიკა, VR</p>
+          </div>
+        </div>
+        <div class="status-badge">⚡ მუშაობს ოფლაინ რეჟიმშიც • ფოტოს ატვირთვის მხარდაჭერით</div>
+        <button type="button" id="header-pin-btn" class="btn btn-outline" style="padding: 0.35rem 0.8rem; font-size: 0.82rem; color: #fff; border-color: rgba(255,255,255,0.35);">🔑 PIN</button>
+      </div>
+
+      <nav class="nav-tabs" aria-label="მთავარი ნავიგაცია">
+        <button class="tab-btn active" data-tab="quiz-tab">🎯 ტესტი</button>
+        <button class="tab-btn" data-tab="bank-tab">📊 შეფასების ბანკი & AI</button>
+        <button class="tab-btn" data-tab="gallery-tab">🖼️ ექსპერტების გალერეა</button>
+        <button class="tab-btn" data-tab="contest-tab">🎬 კონკურსი</button>
+        <button class="tab-btn" data-tab="library-tab">📚 ანიმაციების ბიბლიოთეკა</button>
+        <button class="tab-btn" data-tab="videos-tab">🎥 ვიდეოები</button>
+        <button class="tab-btn" data-tab="resources-tab">📖 რესურსები</button>
+        <button class="tab-btn" data-tab="admin-tab">🛡️ ადმინი</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ტაბი 1: ტესტი ===== -->
+    <section id="quiz-tab" class="tab-panel active">
+      <!-- 1. საწყისი ეკრანი -->
+      <div id="quiz-intro" class="card">
+        <div class="intro-grid">
+          <div>
+            <h2 class="intro-title">გამოიცანი <span>თანამედროვე ლიდერები</span> და მკვლევრები!</h2>
+            <p class="intro-desc">
+              გაეცანით და შეამოწმეთ თქვენი ცოდნა 8 გამორჩეული ექსპერტის შესახებ: <strong>მაქსიმ იავიჩი</strong>, <strong>ზვიად გაბისონია</strong>, <strong>რატი სხირტლაძე</strong>, <strong>თეა მეფარიშვილი</strong>, <strong>გიგი გიორგაძე</strong>, <strong>ნიკოლოზ მესხიძე</strong>, <strong>ავთანდილ მღებრიშვილი</strong> და <strong>სელესტინო მაგილეიში</strong>. ტესტი მოიცავს როგორც პროფილურ, ისე დარგობრივ კითხვებს, ხოლო <strong>ჩაშენებული AI შემფასებელი</strong> გაანალიზებს თქვენს შედეგს.
+            </p>
+            <div class="feature-pills">
+              <span class="pill">🛡️ კიბერუსაფრთხოება</span>
+              <span class="pill">⚖️ სამართალი</span>
+              <span class="pill">🤖 ფიზიკა-მათემატიკა & AI</span>
+              <span class="pill">🎓 განათლება და ტექნოლოგიები</span>
+              <span class="pill">🌐 ხელოვნური ინტელექტის ასოციაცია</span>
+              <span class="pill">🌦️ კლიმატი და ატმოსფერო</span>
+              <span class="pill">🦾 რობოტიკა და ინჟინერია</span>
+              <span class="pill">🥽 VR და იმერსიული ტექნოლოგიები</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--accent); font-weight: 600;">
+              💡 რჩევა მასწავლებლისთვის: „ექსპერტების გალერეაში“ შეგიძლიათ ატვირთოთ რეალური ფოტოები (მაგ. ზვიადისა და მაქსიმის ფოტო <code>image_a1e70b.png</code>) და ისინი ავტომატურად გამოჩნდება ტესტშიც!
+            </p>
+          </div>
+
+          <div class="form-box">
+            <h3 style="color: var(--navy); margin-bottom: 1rem;">🧑‍🎓 მონაწილის მონაცემები</h3>
+            <div class="form-group">
+              <label for="student-name">სახელი და გვარი</label>
+              <input type="text" id="student-name" class="form-control" placeholder="მაგ: ნინო ბერიძე" />
+              <div id="name-error" class="error-msg">გთხოვთ შეიყვანოთ სახელი და გვარი.</div>
+            </div>
+            <div class="form-group">
+              <label for="student-class">კლასი / ჯგუფი</label>
+              <select id="student-class" class="form-control">
+                <option value="VIII კლასი">VIII კლასი</option>
+                <option value="IX კლასი">IX კლასი</option>
+                <option value="X კლასი">X კლასი</option>
+                <option value="XI კლასი">XI კლასი</option>
+                <option value="XII კლასი">XII კლასი</option>
+                <option value="სტუდენტი" selected>სტუდენტი</option>
+                <option value="მასწავლებელი / მკვლევარი">მასწავლებელი / მკვლევარი</option>
+              </select>
+            </div>
+            <button id="start-quiz-btn" class="btn btn-accent" style="width: 100%; margin-top: 0.5rem;">
+              🚀 ტესტის დაწყება (20 კითხვა)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. აქტიური ტესტი -->
+      <div id="quiz-active" class="card" style="display: none;">
+        <div class="quiz-topbar">
+          <div class="quiz-meta">
+            <span class="meta-badge" id="active-student-badge">👤 მოსწავლე</span>
+            <span class="meta-badge" id="question-counter">კითხვა 1 / 8</span>
+            <span class="meta-badge" id="score-badge">⭐ ქულა: 0</span>
+            <span class="meta-badge" id="hint-count-badge">💡 მინიშნება: 0</span>
+          </div>
+          <span class="meta-badge" id="timer-badge">⏱️ 00:00</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="portrait-frame">
+            <div class="portrait-media" id="portrait-container"></div>
+            <button id="show-clue-btn" class="btn btn-outline" style="width: 100%; margin-top: 0.75rem; font-size: 0.84rem; padding: 0.55rem 0.75rem;">
+              💡 მინიშნების გახსნა (-0.25 ქულა)
+            </button>
+            <div class="clue-tag" id="portrait-clue" style="display: none;"></div>
+          </div>
+
+          <div>
+            <span class="field-tag" id="question-field">დარგი</span>
+            <div class="speaker-banner" id="speaker-banner">🎙️ მკვლევარი სვამს კითხვას...</div>
+            <h3 class="question-text" id="question-text"></h3>
+
+            <div class="options-grid" id="options-container"></div>
+
+            <div class="fact-box" id="fact-box">
+              <h4 id="fact-title"></h4>
+              <p id="fact-text"></p>
+            </div>
+
+            <div class="quiz-actions">
+              <button id="next-btn" class="btn btn-primary" style="display: none;">
+                შემდეგი კითხვა →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ტესტის შედეგი და AI ანალიზი -->
+      <div id="quiz-result" class="card" style="display: none;">
+        <div class="result-hero">
+          <div class="badge-medal" id="result-medal">🏆</div>
+          <h2 style="color: var(--navy); font-size: 1.75rem;" id="result-greeting">ყოჩაღ!</h2>
+          <p style="color: var(--text-muted); margin-top: 0.3rem;" id="result-subtitle"></p>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-card">
+            <div class="stat-value" id="res-score">0/8</div>
+            <div class="stat-label">ქულა</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="res-percent">0%</div>
+            <div class="stat-label">შედეგი (%)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="res-time">0 წმ</div>
+            <div class="stat-label">დახარჯული დრო</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="res-hints">0</div>
+            <div class="stat-label">მინიშნება</div>
+          </div>
+        </div>
+
+        <div class="ai-panel" id="result-ai-panel"></div>
+
+        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center;">
+          <button id="retry-btn" class="btn btn-gold">🔄 თავიდან გავლა</button>
+          <button id="go-bank-btn" class="btn btn-primary">📊 შეფასების ბანკში ნახვა</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ტაბი 2: შეფასების ბანკი & AI ===== -->
+    <section id="bank-tab" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="color: var(--navy); margin-bottom: 1rem;">🤖 AI კლასის საერთო მიმოხილვა</h2>
+        <div class="result-stats" style="margin-top: 0;">
+          <div class="stat-card">
+            <div class="stat-value" id="bank-total-attempts">0</div>
+            <div class="stat-label">სულ ცდა</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="bank-avg-percent">0%</div>
+            <div class="stat-label">საშუალო შედეგი</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="bank-avg-time">0 წმ</div>
+            <div class="stat-label">საშუალო დრო</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="font-size: 1.05rem;" id="bank-top-student">—</div>
+            <div class="stat-label">საუკეთესო მონაწილე</div>
+          </div>
+        </div>
+        <div class="ai-panel" style="margin-bottom: 0;" id="class-ai-summary"></div>
+      </div>
+
+      <div class="card">
+        <div class="bank-toolbar">
+          <div class="search-group">
+            <input type="text" id="bank-search" class="form-control" style="max-width: 240px;" placeholder="🔍 ძებნა სახელით ან ბეიჯით..." />
+            <select id="bank-filter-class" class="form-control" style="max-width: 185px;">
+              <option value="ALL">ყველა ჯგუფი</option>
+            </select>
+            <select id="bank-sort" class="form-control" style="max-width: 180px;">
+              <option value="date_desc">თარიღი (ახალი)</option>
+              <option value="percent_desc">შედეგი (მაღალი)</option>
+              <option value="percent_asc">შედეგი (დაბალი)</option>
+              <option value="time_asc">დრო (სწრაფი)</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <button id="export-csv-btn" class="btn btn-accent">📥 Excel / CSV ექსპორტი</button>
+            <button id="reset-bank-btn" class="btn btn-danger">🗑️ ბანკის გასუფთავება</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>მონაწილე</th>
+                <th>ჯგუფი</th>
+                <th>თარიღი</th>
+                <th>ქულა</th>
+                <th>პროცენტი</th>
+                <th>დრო / მინიშნება</th>
+                <th>AI ბეიჯი</th>
+                <th>ქმედება</th>
+              </tr>
+            </thead>
+            <tbody id="bank-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ტაბი 3: ექსპერტების გალერეა ===== -->
+    <section id="gallery-tab" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="color: var(--navy); margin-bottom: 0.35rem;">🖼️ ექსპერტების გალერეა და ფოტოების მართვა</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">
+          აქ შეგიძლიათ გაეცნოთ თითოეული ლიდერისა და მკვლევრის პროფილს. ღილაკით <strong>„ატვირთე სურათი“</strong> შეგიძლიათ მიაბათ რეალური ფოტო (მაგ. ზვიადისა და მაქსიმის ფოტო <code>image_a1e70b.png</code>) — იგი შეინახება ბრაუზერში და ავტომატურად გამოჩნდება ტესტშიც!
+        </p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- ===== ტაბი 4: კონკურსი ===== -->
+    <section id="contest-tab" class="tab-panel">
+      <!-- ბანერის ბლოკი -->
+      <div class="card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+        <div id="contest-banner-wrap" style="border-radius: 14px; overflow: hidden; border: 2px solid var(--border); background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%); margin-bottom: 1rem; text-align: center;">
+          <img id="contest-banner-img" src="კონკურსის ბანერი.jpg" alt="ეროვნული საგანმანათლებლო კონკურსი — პროფესორის ანიმაციური გაკვეთილები" style="width: 100%; max-height: 460px; object-fit: cover; display: block;" onerror="this.style.display='none'; document.getElementById('contest-banner-fallback').style.display='flex';" />
+          <div id="contest-banner-fallback" style="display: none; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1.5rem; color: #fff; min-height: 220px;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎬🤖📚</div>
+            <h3 style="font-size: 1.45rem; margin-bottom: 0.35rem;">პროფესორის ანიმაციური გაკვეთილები</h3>
+            <p style="font-size: 0.92rem; opacity: 0.9;">ეროვნული საგანმანათლებლო კონკურსი • AI ანიმაციური სერია</p>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+          <label id="contest-banner-upload-label" class="btn btn-outline" style="cursor: pointer; font-size: 0.86rem; padding: 0.5rem 0.9rem; display: none;">
+            📷 ატვირთე / შეცვალე კონკურსის ბანერი
+            <input type="file" id="contest-banner-input" accept="image/*" class="file-input-hidden" />
+          </label>
+          <a href="https://forms.gle/H1BCm22RDWzkr86P7" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+            📝 სარეგისტრაციო ბარათი (Google Form) ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- მთავარი შესავალი და თარიღები -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+          <div style="flex: 1; min-width: 260px;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+              <span class="field-tag" id="contest-deadline-tag" style="margin-bottom: 0;">🗓️ რეგისტრაცია: 4 მარტიდან — 31 მარტის ჩათვლით</span>
+              <button type="button" id="edit-deadline-btn" class="btn btn-outline" style="padding: 0.25rem 0.65rem; font-size: 0.78rem; display: none;">✏️ ვადის რედაქტირება</button>
+            </div>
+            <div id="edit-deadline-box" style="display: none; margin-bottom: 0.75rem; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+              <input type="text" id="deadline-input" class="form-control" style="max-width: 340px; padding: 0.45rem 0.75rem; font-size: 0.88rem;" placeholder="მაგ: 4 მარტიდან — 15 აპრილის ჩათვლით" />
+              <button type="button" id="save-deadline-btn" class="btn btn-accent" style="padding: 0.45rem 0.85rem; font-size: 0.82rem;">💾 შენახვა</button>
+              <button type="button" id="cancel-deadline-btn" class="btn btn-outline" style="padding: 0.45rem 0.75rem; font-size: 0.82rem;">გაუქმება</button>
+            </div>
+            <h2 style="color: var(--navy); font-size: 1.5rem; margin-bottom: 0.5rem;">🎬 ეროვნული საგანმანათლებლო კონკურსი — „პროფესორის ანიმაციური გაკვეთილები“</h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem;">
+              ვიწვევთ მოსწავლეებს, სტუდენტებს, მასწავლებლებს, პროფესიონალებსა და ყველა დაინტერესებულ პირს შექმნან <strong>60-წამიანი AI ანიმაციების სერია</strong>, რომელიც გააცოცხლებს თანამედროვე მეცნიერებას პროფესორების ანიმაციური გმირების მეშვეობით. ასაკი არ იზღუდება!
+            </p>
+          </div>
+          <a href="https://forms.gle/H1BCm22RDWzkr86P7" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="align-self: center;">
+            🚀 რეგისტრაცია კონკურსზე
+          </a>
+        </div>
+      </div>
+
+      <!-- 6 სტრუქტურირებული ბარათი -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+        <div class="card">
+          <h3 style="color: var(--navy); margin-bottom: 0.65rem; font-size: 1.08rem;">1. 🎬 კონკურსის ფორმატი</h3>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-main); display: grid; gap: 0.35rem;">
+            <li>60-წამიანი AI ანიმაციების სერია (რამდენიმე ეპიზოდი).</li>
+            <li>თითოეული ეპიზოდი — ზუსტად 60 წამი.</li>
+            <li>თემის სრულყოფილი და თანმიმდევრული გადმოცემა.</li>
+            <li>ეპიზოდები შინაარსობრივად დაკავშირებულია.</li>
+            <li><strong>⚠️ სტატიკური პრეზენტაციები არ განიხილება.</strong></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--navy); margin-bottom: 0.65rem; font-size: 1.08rem;">2. 🎓 8 ანიმაციური გმირი და თემატიკა</h3>
+          <ul style="padding-left: 1.2rem; font-size: 0.86rem; color: var(--text-main); display: grid; gap: 0.28rem;">
+            <li><strong>მაქსიმ იავიჩი</strong> — კიბერუსაფრთხოება</li>
+            <li><strong>ნიკოლოზ მესხიძე</strong> — კლიმატის კვლევის ტექნოლოგიები</li>
+            <li><strong>რატი სხირტლაძე</strong> — ენობრივი ტექნოლოგია „ენაგრამი“</li>
+            <li><strong>თეა მეფარიშვილი</strong> — ენობრივი ტექნოლოგია „Common Voice“</li>
+            <li><strong>ზვიად გაბისონია</strong> — AI რეგულაცია</li>
+            <li><strong>გიგი გიორგაძე</strong> — ხელოვნური ინტელექტის ძირითადი პრინციპები</li>
+            <li><strong>სელესტინო მაგილეიში</strong> — VR ტექნოლოგია</li>
+            <li><strong>ავთანდილ მღებრიშვილი</strong> — AI და რობოტიკა</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--navy); margin-bottom: 0.65rem; font-size: 1.08rem;">3. 🤖 ტექნიკური მოთხოვნა</h3>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-main); display: grid; gap: 0.35rem;">
+            <li>ანიმაცია შექმნილი უნდა იყოს AI ინსტრუმენტების გამოყენებით.</li>
+            <li>სავალდებულოა AI ვიდეოგენერაცია / AI ანიმაცია.</li>
+            <li>პროექტი უნდა წარმოადგენდეს თანამედროვე ციფრული ტექნოლოგიის გამოყენების მაგალითს.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--navy); margin-bottom: 0.65rem; font-size: 1.08rem;">4. 📚 სავალდებულო ლიტერატურა</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">რეგისტრაციის შემდეგ მონაწილეებს გადაეგზავნებათ:</p>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-main); display: grid; gap: 0.35rem;">
+            <li>სპეციალურად შერჩეული აკადემიური ლიტერატურა.</li>
+            <li>თემატური სტრუქტურა და რეკომენდებული წყაროები.</li>
+            <li>შინაარსი აუცილებლად უნდა დაეყრდნოს მიწოდებულ მასალებს.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--navy); margin-bottom: 0.65rem; font-size: 1.08rem;">5. 🎭 გმირების გამოყენების უფლება</h3>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-main); display: grid; gap: 0.35rem;">
+            <li>პროფესორების ანიმაციური პერსონაჟების გამოყენების უფლება.</li>
+            <li>ვიზუალური სტილისა და კონცეფციის გზამკვლევი.</li>
+            <li>გამოყენება დასაშვებია მხოლოდ კონკურსის ფარგლებში და საგანმანათლებლო მიზნებისთვის.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--navy); margin-bottom: 0.65rem; font-size: 1.08rem;">6. 🏆 შეფასების კრიტერიუმები</h3>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-main); display: grid; gap: 0.35rem;">
+            <li>🔎 თემის სიღრმე და სრულყოფილება</li>
+            <li>📚 აკადემიური სიზუსტე</li>
+            <li>🤖 AI ანიმაციის ხარისხი</li>
+            <li>🎨 კრეატიულობა</li>
+            <li>💡 საგანმანათლებლო ღირებულება</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ინტერაქციული განაცხადის ფორმა -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3 style="color: var(--navy); margin-bottom: 1rem;">📝 საკონკურსო განაცხადის შენახვა</h3>
+        <form id="contest-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="c-name">მონაწილის სახელი და გვარი *</label>
+            <input type="text" id="c-name" class="form-control" placeholder="მაგ: ნინო ბერიძე" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="c-role">სტატუსი</label>
+            <select id="c-role" class="form-control">
+              <option value="მოსწავლე">მოსწავლე</option>
+              <option value="სტუდენტი">სტუდენტი</option>
+              <option value="მასწავლებელი">მასწავლებელი</option>
+              <option value="პროფესიონალი / სხვა">პროფესიონალი / სხვა</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="c-hero">არჩეული პროფესორი / თემა</label>
+            <select id="c-hero" class="form-control">
+              <option value="მაქსიმ იავიჩი — კიბერუსაფრთხოება">მაქსიმ იავიჩი — კიბერუსაფრთხოება</option>
+              <option value="ნიკოლოზ მესხიძე — კლიმატის კვლევის ტექნოლოგიები">ნიკოლოზ მესხიძე — კლიმატის კვლევის ტექნოლოგიები</option>
+              <option value="რატი სხირტლაძე — ენობრივი ტექნოლოგია „ენაგრამი“">რატი სხირტლაძე — ენობრივი ტექნოლოგია „ენაგრამი“</option>
+              <option value="თეა მეფარიშვილი — ენობრივი ტექნოლოგია „Common Voice“">თეა მეფარიშვილი — ენობრივი ტექნოლოგია „Common Voice“</option>
+              <option value="ზვიად გაბისონია — AI რეგულაცია">ზვიად გაბისონია — AI რეგულაცია</option>
+              <option value="გიგი გიორგაძე — AI ძირითადი პრინციპები">გიგი გიორგაძე — AI ძირითადი პრინციპები</option>
+              <option value="სელესტინო მაგილეიში — VR ტექნოლოგია">სელესტინო მაგილეიში — VR ტექნოლოგია</option>
+              <option value="ავთანდილ მღებრიშვილი — AI და რობოტიკა">ავთანდილ მღებრიშვილი — AI და რობოტიკა</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="c-link">ვიდეოს / ანიმაციის ბმული (სურვილისამებრ)</label>
+            <input type="url" id="c-link" class="form-control" placeholder="https://..." />
+          </div>
+          <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+            <label for="c-idea">სერიის მოკლე იდეა / აღწერა *</label>
+            <textarea id="c-idea" class="form-control" rows="2" placeholder="მოკლედ აღწერეთ თქვენი 60-წამიანი AI ანიმაციების სერია..." required></textarea>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-accent">💾 განაცხადის შენახვა</button>
+            <span id="contest-msg" style="font-size: 0.88rem; color: var(--success); font-weight: 600;"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- შენახული განაცხადების ცხრილი -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+          <h3 style="color: var(--navy);">📋 შენახული განაცხადები</h3>
+          <button id="clear-contest-btn" class="btn btn-danger" style="padding: 0.45rem 0.85rem; font-size: 0.82rem; display: none;">🗑️ სიის გასუფთავება</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>მონაწილე</th>
+                <th>სტატუსი</th>
+                <th>პროფესორი / თემა</th>
+                <th>იდეა</th>
+                <th>ბმული</th>
+                <th>თარიღი</th>
+                <th>ქმედება</th>
+              </tr>
+            </thead>
+            <tbody id="contest-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ტაბი 5: ანიმაციების ბიბლიოთეკა ===== -->
+    <section id="library-tab" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="color: var(--navy); margin-bottom: 0.35rem;">📚 ანიმაციების ბიბლიოთეკა</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">
+          აქ შეგიძლიათ დაამატოთ და შეინახოთ უკვე შექმნილი AI ანიმაციები, რათა ნებისმიერ მსურველს შეეძლოს მათი ნახვა, ძიება და გაცნობა.
+        </p>
+      </div>
+
+      <!-- ანიმაციის დამატების ფორმა -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3 style="color: var(--navy); margin-bottom: 1rem;">➕ ახალი ანიმაციის დამატება</h3>
+        <form id="library-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="lib-title">ანიმაციის სათაური *</label>
+            <input type="text" id="lib-title" class="form-control" placeholder="მაგ: კიბერუსაფრთხოების საფუძვლები" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="lib-author">ავტორი / გუნდი *</label>
+            <input type="text" id="lib-author" class="form-control" placeholder="მაგ: გიორგი ბერიძე" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="lib-hero">პროფესორი / თემა</label>
+            <select id="lib-hero" class="form-control">
+              <option value="მაქსიმ იავიჩი — კიბერუსაფრთხოება">მაქსიმ იავიჩი — კიბერუსაფრთხოება</option>
+              <option value="ნიკოლოზ მესხიძე — კლიმატის კვლევის ტექნოლოგიები">ნიკოლოზ მესხიძე — კლიმატის კვლევის ტექნოლოგიები</option>
+              <option value="რატი სხირტლაძე — ენობრივი ტექნოლოგია „ენაგრამი“">რატი სხირტლაძე — ენობრივი ტექნოლოგია „ენაგრამი“</option>
+              <option value="თეა მეფარიშვილი — ენობრივი ტექნოლოგია „Common Voice“">თეა მეფარიშვილი — ენობრივი ტექნოლოგია „Common Voice“</option>
+              <option value="ზვიად გაბისონია — AI რეგულაცია">ზვიად გაბისონია — AI რეგულაცია</option>
+              <option value="გიგი გიორგაძე — AI ძირითადი პრინციპები">გიგი გიორგაძე — AI ძირითადი პრინციპები</option>
+              <option value="სელესტინო მაგილეიში — VR ტექნოლოგია">სელესტინო მაგილეიში — VR ტექნოლოგია</option>
+              <option value="ავთანდილ მღებრიშვილი — AI და რობოტიკა">ავთანდილ მღებრიშვილი — AI და რობოტიკა</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="lib-url">ვიდეოს / ანიმაციის ბმული (სურვილისამებრ)</label>
+            <input type="url" id="lib-url" class="form-control" placeholder="https://..." />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="lib-file">ან ატვირთე ვიდეო კომპიუტერიდან (MP4 / WebM / OGG)</label>
+            <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+              <label class="btn btn-outline" style="cursor:pointer;padding:0.55rem 0.95rem;font-size:0.86rem;">
+                📁 აირჩიეთ ვიდეო ფაილი
+                <input type="file" id="lib-file" class="file-input-hidden" accept="video/*" />
+              </label>
+              <span id="lib-file-name" style="font-size:0.84rem;color:var(--text-muted);">ფაილი არ არის არჩეული</span>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+            <label for="lib-desc">მოკლე აღწერა</label>
+            <textarea id="lib-desc" class="form-control" rows="2" placeholder="მოკლედ აღწერეთ ანიმაციის შინაარსი..."></textarea>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-accent">💾 ბიბლიოთეკაში შენახვა</button>
+            <span id="lib-msg" style="font-size: 0.88rem; color: var(--success); font-weight: 600;"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- ძიება და ფილტრი -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="bank-toolbar" style="margin-bottom: 0;">
+          <div class="search-group">
+            <input type="text" id="lib-search" class="form-control" style="max-width: 260px;" placeholder="🔍 ძებნა სათაურით ან ავტორით..." />
+            <select id="lib-filter-hero" class="form-control" style="max-width: 260px;">
+              <option value="ALL">ყველა პროფესორი / თემა</option>
+            </select>
+          </div>
+          <button id="clear-lib-btn" class="btn btn-danger" style="padding: 0.5rem 0.9rem; font-size: 0.84rem;">🗑️ ბიბლიოთეკის გასუფთავება</button>
+        </div>
+      </div>
+
+      <!-- ბიბლიოთეკის ბარათები -->
+      <div class="gallery-grid" id="library-grid"></div>
+    </section>
+
+    <!-- ===== ტაბი 6: ვიდეოების ატვირთვა ===== -->
+    <section id="videos-tab" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="color: var(--navy); margin-bottom: 0.35rem;">🎥 ვიდეოების ატვირთვა და გალერეა</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">
+          აქ შეგიძლიათ ატვირთოთ და შეინახოთ ვიდეო ფაილები პირდაპირ მოწყობილობიდან (MP4, WebM, OGG). ვიდეოები ინახება ბრაუზერში (<code>IndexedDB</code>), რათა მათი ნახვა ნებისმიერ დროს შეძლოთ.
+        </p>
+      </div>
+
+      <!-- ვიდეოს ატვირთვის ფორმა -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3 style="color: var(--navy); margin-bottom: 1rem;">⬆️ ახალი ვიდეოს ატვირთვა</h3>
+        <form id="video-upload-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="vid-title">ვიდეოს სათაური *</label>
+            <input type="text" id="vid-title" class="form-control" placeholder="მაგ: ჩემი AI ანიმაცია" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="vid-author">ავტორი / გუნდი *</label>
+            <input type="text" id="vid-author" class="form-control" placeholder="მაგ: გიორგი ბერიძე" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="vid-file">ვიდეო ფაილი (MP4 / WebM / OGG) *</label>
+            <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+              <label class="btn btn-outline" style="cursor:pointer;padding:0.55rem 0.95rem;font-size:0.86rem;">
+                📁 აირჩიეთ ვიდეო ფაილი
+                <input type="file" id="vid-file" class="file-input-hidden" accept="video/*" required />
+              </label>
+              <span id="vid-file-name" style="font-size:0.84rem;color:var(--text-muted);">ფაილი არ არის არჩეული</span>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+            <label for="vid-desc">მოკლე აღწერა</label>
+            <textarea id="vid-desc" class="form-control" rows="2" placeholder="მოკლედ აღწერეთ ვიდეოს შინაარსი..."></textarea>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-accent">💾 ატვირთვა და შენახვა</button>
+            <span id="vid-msg" style="font-size: 0.88rem; color: var(--success); font-weight: 600;"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- ძიება და გასუფთავება -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="bank-toolbar" style="margin-bottom: 0;">
+          <div class="search-group">
+            <input type="text" id="vid-search" class="form-control" style="max-width: 280px;" placeholder="🔍 ძებნა სათაურით ან ავტორით..." />
+          </div>
+          <button id="clear-vid-btn" class="btn btn-danger" style="padding: 0.5rem 0.9rem; font-size: 0.84rem; display: none;">🗑️ ყველა ვიდეოს წაშლა</button>
+        </div>
+      </div>
+
+      <!-- ვიდეოების ბარათები -->
+      <div class="gallery-grid" id="videos-grid"></div>
+    </section>
+
+    <!-- ===== ტაბი 6.5: რესურსები / ლიტერატურა ===== -->
+    <section id="resources-tab" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="color: var(--navy); margin-bottom: 0.35rem;">📖 საჭირო ლიტერატურა და რესურსები</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">
+          აქ თავმოყრილია სავალდებულო და რეკომენდებული ლიტერატურა. ახალი რესურსების ატვირთვა და შენახვა შეუძლია მხოლოდ ავტორიზებულ <strong>ადმინისტრატორს</strong>, ხოლო გაცნობა და ჩამოტვირთვა — ყველას.
+        </p>
+      </div>
+
+      <div id="resources-admin-box" class="card" style="margin-bottom: 1.5rem; display: none;">
+        <h3 style="color: var(--navy); margin-bottom: 1rem;">⬆️ რესურსის / ლიტერატურის ატვირთვა (ადმინი)</h3>
+        <form id="resource-upload-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="res-title">სათაური *</label>
+            <input type="text" id="res-title" class="form-control" placeholder="მაგ: AI რეგულაციის გზამკვლევი" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="res-category">კატეგორია / თემა</label>
+            <input type="text" id="res-category" class="form-control" placeholder="მაგ: კიბერუსაფრთხოება" />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="res-url">ბმული (სურვილისამებრ)</label>
+            <input type="url" id="res-url" class="form-control" placeholder="https://..." />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="res-file">ფაილი (PDF / DOC / TXT / სხვა)</label>
+            <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+              <label class="btn btn-outline" style="cursor:pointer;padding:0.55rem 0.95rem;font-size:0.86rem;">
+                📁 აირჩიეთ ფაილი
+                <input type="file" id="res-file" class="file-input-hidden" />
+              </label>
+              <span id="res-file-name" style="font-size:0.84rem;color:var(--text-muted);">ფაილი არ არის არჩეული</span>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+            <label for="res-desc">მოკლე აღწერა</label>
+            <textarea id="res-desc" class="form-control" rows="2" placeholder="მოკლედ აღწერეთ რესურსის შინაარსი..."></textarea>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-accent">💾 რესურსის შენახვა</button>
+            <span id="res-msg" style="font-size: 0.88rem; color: var(--success); font-weight: 600;"></span>
+          </div>
+        </form>
+      </div>
+
+      <div id="resources-locked-box" class="card" style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <div style="font-size: 0.9rem; color: var(--text-muted);">
+          🔐 რესურსების ასატვირთად საჭიროა ადმინისტრატორის PIN-ით შესვლა. ყველა სხვა მომხმარებელს შეუძლია არსებული ლიტერატურის ნახვა და ჩამოტვირთვა.
+        </div>
+        <button type="button" id="res-open-admin-btn" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">🔑 ადმინით შესვლა</button>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="bank-toolbar" style="margin-bottom: 0;">
+          <div class="search-group">
+            <input type="text" id="res-search" class="form-control" style="max-width: 300px;" placeholder="🔍 ძებნა სათაურით ან თემით..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="resources-grid"></div>
+    </section>
+
+    <!-- ===== ტაბი 7: ადმინი ===== -->
+    <section id="admin-tab" class="tab-panel">
+      <!-- PIN-კოდით შესვლის ეკრანი -->
+      <div id="admin-login-box" class="card" style="max-width: 460px; margin: 1rem auto;">
+        <h2 style="color: var(--navy); margin-bottom: 0.4rem;">🔐 ადმინისტრატორის შესვლა</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+          შეიყვანეთ PIN-კოდი ჩანაწერების რედაქტირებისა და წაშლისთვის (ნაგულისხმევი: <code>1234</code>).
+        </p>
+        <form id="admin-login-form" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <input type="password" id="admin-pin-input" class="form-control" style="flex: 1; min-width: 170px;" placeholder="PIN-კოდი" inputmode="numeric" required />
+          <button type="submit" class="btn btn-accent">🔓 შესვლა</button>
+        </form>
+        <div id="admin-login-error" class="error-msg" style="margin-top: 0.5rem;">არასწორი PIN-კოდი. სცადეთ თავიდან.</div>
+      </div>
+
+      <!-- ავტორიზებული ადმინის პანელი -->
+      <div id="admin-panel-content" style="display: none;">
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <h2 style="color: var(--navy); margin-bottom: 0.35rem;">🛡️ ადმინისტრატორის პანელი</h2>
+              <p style="color: var(--text-muted); font-size: 0.94rem;">
+                აქ შეგიძლიათ დაარედაქტიროთ ან წაშალოთ ჩანაწერები შეფასების ბანკიდან, კონკურსის განაცხადებიდან, ანიმაციების ბიბლიოთეკიდან და ატვირთული ვიდეოებიდან.
+              </p>
+            </div>
+            <button type="button" id="admin-logout-btn" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">🔒 გასვლა</button>
+          </div>
+
+          <!-- PIN-კოდის შეცვლის ფორმა -->
+          <form id="admin-change-pin-form" style="display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border);">
+            <input type="password" id="admin-new-pin-input" class="form-control" style="max-width: 220px;" placeholder="ახალი PIN-კოდი (მინ. 4 სიმბოლო)" minlength="4" required />
+            <button type="submit" class="btn btn-gold" style="padding: 0.55rem 1rem; font-size: 0.86rem;">🔑 PIN-ის შეცვლა და შენახვა</button>
+            <span id="admin-pin-msg" style="font-size: 0.86rem; font-weight: 600; color: var(--success);"></span>
+          </form>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+            <h3 style="color:var(--navy);">📊 ჩანაწერების მართვა</h3>
+            <select id="admin-section-select" class="form-control" style="max-width:260px;">
+              <option value="bank">შეფასების ბანკი</option>
+              <option value="contest">კონკურსის განაცხადები</option>
+              <option value="library">ანიმაციების ბიბლიოთეკა</option>
+              <option value="videos">ატვირთული ვიდეოები</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="admin-thead"></thead>
+              <tbody id="admin-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    შექმნილია საგანმანათლებლო პროექტისთვის • „გამოიცანი თანამედროვე ლიდერი და მკვლევარი“ • ყველა მონაცემი და ატვირთული ფოტო ინახება ლოკალურად ბრაუზერში
+  </footer>
+
+  <!-- მოდალი AI დეტალური ანგარიშისთვის -->
+  <div class="modal-backdrop" id="ai-modal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="color: var(--navy);" id="modal-title">AI შეფასება</h3>
+        <button class="btn btn-outline" id="close-modal-btn" style="padding: 0.35rem 0.7rem;">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 1. თემატური SVG ავატარების გენერატორი =====
+    const AVATARS = {
+      maxim: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-m" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#1e3a5f"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-m)"/>
+          <g fill="#22d3ee" opacity="0.16" font-family="monospace" font-size="12">
+            <text x="14" y="28">01011001 1010</text>
+            <text x="14" y="48">11000101 0011</text>
+            <text x="145" y="262">AES-256</text>
+          </g>
+          <path d="M130 58 L190 84 V136 C190 176 164 206 130 220 C96 206 70 176 70 136 V84 Z" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="3"/>
+          <circle cx="130" cy="118" r="28" fill="#e2c2a2"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#1e40af"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#dbeafe"/>
+          <path d="M126 184 L130 218 L134 184 Z" fill="#0f172a"/>
+          <text x="130" y="255" text-anchor="middle" fill="#67e8f9" font-size="13" font-family="sans-serif" font-weight="bold">🛡️ CYBERSECURITY</text>
+        </svg>`,
+      zviad: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-z" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1c1917"/>
+              <stop offset="100%" stop-color="#3f2e1d"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-z)"/>
+          <circle cx="130" cy="126" r="82" fill="rgba(245,158,11,0.11)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="130" y="72" text-anchor="middle" font-size="40">⚖️</text>
+          <circle cx="130" cy="122" r="28" fill="#e8c7a6"/>
+          <path d="M104 114 Q130 88 156 114 Q146 98 130 98 Q114 98 104 114 Z" fill="#2c2520"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#1e293b"/>
+          <path d="M114 176 L130 208 L146 176 Z" fill="#ffffff"/>
+          <path d="M126 184 L130 220 L134 184 Z" fill="#1e3a8a"/>
+          <text x="130" y="255" text-anchor="middle" fill="#fcd34d" font-size="13" font-family="sans-serif" font-weight="bold">⚖️ LAW & INNOVATION</text>
+        </svg>`,
+      rati: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-r" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#042f2e"/>
+              <stop offset="100%" stop-color="#0f766e"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-r)"/>
+          <g fill="#5eead4" opacity="0.22" font-family="serif" font-size="18" font-weight="bold">
+            <text x="18" y="42">∫ f(x)dx</text>
+            <text x="168" y="46">E = mc²</text>
+            <text x="20" y="220">ა ბ გ</text>
+          </g>
+          <circle cx="130" cy="122" r="78" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
+          <text x="130" y="76" text-anchor="middle" font-size="36">🧠</text>
+          <circle cx="130" cy="124" r="28" fill="#ebd0b3"/>
+          <path d="M103 116 Q130 90 157 116 Q146 100 130 100 Q114 100 103 116 Z" fill="#3b2f26"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#134e4a"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#ccfbf1"/>
+          <text x="130" y="255" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-family="sans-serif" font-weight="bold">ENAGRAM • AI & MATH</text>
+        </svg>`,
+      tea: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-t" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#312e81"/>
+              <stop offset="100%" stop-color="#6d28d9"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-t)"/>
+          <circle cx="130" cy="124" r="80" fill="rgba(255,255,255,0.09)" stroke="#c4b5fd" stroke-width="2"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🎓</text>
+          <path d="M98 134 Q96 92 130 90 Q164 92 162 134 Q168 164 152 178 H108 Q92 164 98 134 Z" fill="#3f271b"/>
+          <circle cx="130" cy="124" r="27" fill="#f2d5bc"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#4c1d95"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#ede9fe"/>
+          <text x="130" y="255" text-anchor="middle" fill="#ddd6fe" font-size="12.5" font-family="sans-serif" font-weight="bold">EDTECH • INNOVATION</text>
+        </svg>`,
+      gigi: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-g)"/>
+          <circle cx="130" cy="124" r="80" fill="rgba(147,197,253,0.14)" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🤖</text>
+          <circle cx="130" cy="124" r="28" fill="#e9cdb0"/>
+          <path d="M104 116 Q130 92 156 116 Q146 102 130 102 Q114 102 104 116 Z" fill="#1e293b"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#1d4ed8"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#eff6ff"/>
+          <text x="130" y="255" text-anchor="middle" fill="#bfdbfe" font-size="12.5" font-family="sans-serif" font-weight="bold">GAIA • AI GEORGIA</text>
+        </svg>`,
+      nikoloz: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-n" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0c4a6e"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-n)"/>
+          <circle cx="130" cy="124" r="80" fill="rgba(186,230,253,0.14)" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🌦️</text>
+          <circle cx="130" cy="124" r="28" fill="#e8ccb0"/>
+          <path d="M104 116 Q130 92 156 116 Q146 102 130 102 Q114 102 104 116 Z" fill="#1e293b"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#0369a1"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#e0f2fe"/>
+          <text x="130" y="255" text-anchor="middle" fill="#bae6fd" font-size="12.5" font-family="sans-serif" font-weight="bold">NC STATE • CLIMATE</text>
+        </svg>`,
+      avtandil: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-a)"/>
+          <circle cx="130" cy="124" r="80" fill="rgba(253,186,116,0.14)" stroke="#fdba74" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🦾</text>
+          <circle cx="130" cy="124" r="28" fill="#ebd0b3"/>
+          <path d="M104 116 Q130 92 156 116 Q146 102 130 102 Q114 102 104 116 Z" fill="#27272a"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#9a3412"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#ffedd5"/>
+          <text x="130" y="255" text-anchor="middle" fill="#fed7aa" font-size="12.5" font-family="sans-serif" font-weight="bold">ROBOTICS • GEORGIA</text>
+        </svg>`,
+      celestino: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-c" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b0764"/>
+              <stop offset="100%" stop-color="#db2777"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-c)"/>
+          <circle cx="130" cy="124" r="80" fill="rgba(249,168,212,0.14)" stroke="#f9a8d4" stroke-width="2"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🥽</text>
+          <circle cx="130" cy="124" r="28" fill="#e8ccb0"/>
+          <rect x="103" y="113" width="54" height="15" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#831843"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#fce7f3"/>
+          <text x="130" y="255" text-anchor="middle" fill="#fbcfe8" font-size="12.5" font-family="sans-serif" font-weight="bold">VR TECH • PORTUGAL</text>
+        </svg>`
+    };
+
+    // ===== 2. ექსპერტების ბაზა =====
+    const EXPERTS = [
+      {
+        id: 'maxim',
+        name: 'მაქსიმ იავიჩი',
+        field: 'კიბერუსაფრთხოება',
+        role: 'კიბერუსაფრთხოების პროფესორი',
+        clue: 'მუშაობს ციფრული თავდაცვის, კრიპტოგრაფიისა და კიბერცნობიერების მიმართულებით.',
+        bio: 'კიბერუსაფრთხოების პროფესორი, რომელიც აქტიურად იკვლევს მონაცემთა დაცვას, კრიპტოგრაფიასა და თანამედროვე საფრთხეების პრევენციას.',
+        achievements: 'კიბერუსაფრთხოება, კრიპტოგრაფია, ციფრული თავდაცვა',
+        svg: AVATARS.maxim
+      },
+      {
+        id: 'zviad',
+        name: 'ზვიად გაბისონია',
+        field: 'სამართალი',
+        role: 'სამართლის დოქტორი, პროფესორი',
+        clue: 'მუშაობს სამართლის, AI რეგულაციისა და ინოვაციების მიმართულებით.',
+        bio: 'სამართლის დოქტორი და პროფესორი, რომელიც იკვლევს ხელოვნური ინტელექტის სამართლებრივ რეგულაციასა და ციფრულ მმართველობას.',
+        achievements: 'სამართალი, AI რეგულაცია, ინოვაციები',
+        svg: AVATARS.zviad
+      },
+      {
+        id: 'rati',
+        name: 'რატი სხირტლაძე',
+        field: 'ფიზიკა-მათემატიკა & AI',
+        role: 'მკვლევარი, პროექტ „ენაგრამის“ ლიდერი',
+        clue: 'მუშაობს ქართული ენობრივი ტექნოლოგიებისა და AI მოდელების მიმართულებით.',
+        bio: 'მკვლევარი და პროექტ „ენაგრამის“ ლიდერი, რომელიც ავითარებს ქართულ ენობრივ ტექნოლოგიებსა და გამოთვლით მოდელებს.',
+        achievements: 'ენაგრამი, AI, ფიზიკა-მათემატიკა',
+        svg: AVATARS.rati
+      },
+      {
+        id: 'tea',
+        name: 'თეა მეფარიშვილი',
+        field: 'განათლება და ტექნოლოგიები',
+        role: 'საგანმანათლებლო ტექნოლოგიების ექსპერტი',
+        clue: 'მუშაობს ღია ენობრივი მონაცემებისა და Common Voice ინიციატივის მიმართულებით.',
+        bio: 'საგანმანათლებლო ტექნოლოგიების ექსპერტი, რომელიც ხელს უწყობს ღია ხმოვანი მონაცემებისა და ციფრული განათლების განვითარებას.',
+        achievements: 'Common Voice, EdTech, ციფრული განათლება',
+        svg: AVATARS.tea
+      },
+      {
+        id: 'gigi',
+        name: 'გიგი გიორგაძე',
+        field: 'ხელოვნური ინტელექტის ასოციაცია',
+        role: 'AI მკვლევარი და ლიდერი',
+        clue: 'მუშაობს ხელოვნური ინტელექტის პრინციპებისა და GAIA ინიციატივის მიმართულებით.',
+        bio: 'ხელოვნური ინტელექტის მკვლევარი, რომელიც იკვლევს AI-ის ძირითად პრინციპებსა და პრაქტიკულ დანერგვას.',
+        achievements: 'GAIA, ხელოვნური ინტელექტი, პრინციპები',
+        svg: AVATARS.gigi
+      },
+      {
+        id: 'nikoloz',
+        name: 'ნიკოლოზ მესხიძე',
+        field: 'კლიმატი და ატმოსფერო',
+        role: 'კლიმატის მკვლევარი',
+        clue: 'მუშაობს კლიმატის კვლევის ტექნოლოგიებისა და ატმოსფერული პროცესების მიმართულებით.',
+        bio: 'კლიმატისა და ატმოსფერული პროცესების მკვლევარი, რომელიც იყენებს თანამედროვე ტექნოლოგიებს კლიმატის ანალიზისთვის.',
+        achievements: 'კლიმატი, ატმოსფერო, NC State',
+        svg: AVATARS.nikoloz
+      },
+      {
+        id: 'avtandil',
+        name: 'ავთანდილ მღებრიშვილი',
+        field: 'რობოტიკა და ინჟინერია',
+        role: 'რობოტიკისა და AI ინჟინერი',
+        clue: 'მუშაობს ავტონომიური სისტემების, რობოტიკისა და ინჟინერიის მიმართულებით.',
+        bio: 'ინჟინერი და მკვლევარი, რომელიც აერთიანებს ხელოვნურ ინტელექტსა და რობოტიკას პრაქტიკულ სისტემებში.',
+        achievements: 'რობოტიკა, ინჟინერია, AI',
+        svg: AVATARS.avtandil
+      },
+      {
+        id: 'celestino',
+        name: 'სელესტინო მაგილეიში',
+        field: 'VR და იმერსიული ტექნოლოგიები',
+        role: 'VR მკვლევარი',
+        clue: 'მუშაობს ვირტუალური რეალობისა და იმერსიული სიმულაციების მიმართულებით.',
+        bio: 'ვირტუალური რეალობის მკვლევარი, რომელიც ქმნის იმერსიულ სასწავლო და კვლევით გარემოებს.',
+        achievements: 'VR, იმერსიული ტექნოლოგიები, სიმულაცია',
+        svg: AVATARS.celestino
+      }
+    ];
+
+    function buildQuestions() {
+      const names = EXPERTS.map(e => e.name);
+      const baseQuestions = EXPERTS.map((expert) => {
+        const distractors = shuffle(names.filter(n => n !== expert.name)).slice(0, 3);
+        const options = shuffle([expert.name, ...distractors]);
+        return {
+          expert,
+          field: expert.field,
+          clue: expert.clue,
+          speaker: `${expert.name} მეკითხება:`,
+          prompt: `რომელი ექსპერტი ან მკვლევარი მუშაობს შემდეგ მიმართულებით — ${expert.achievements}?`,
+          options,
+          correctAnswer: expert.name,
+          explanation: `${expert.name} — ${expert.role}. ${expert.bio}`
+        };
+      });
+
+      const byId = Object.fromEntries(EXPERTS.map(e => [e.id, e]));
+      const domainItems = [
+        {
+          expertId: 'maxim',
+          field: 'კიბერუსაფრთხოება',
+          clue: 'გაიხსენეთ, რომელი ტექნოლოგია უზრუნველყოფს მონაცემების წაკითხვისგან დაცვას გადაცემისას.',
+          prompt: 'რა არის AES-256-ის ძირითადი დანიშნულება კიბერუსაფრთხოებაში?',
+          options: ['მონაცემთა სიმეტრიული დაშიფვრა', 'ვიდეოფაილების შეკუმშვა', 'DNS სერვერების წაშლა', 'ოპერაციული სისტემის განახლება'],
+          correctAnswer: 'მონაცემთა სიმეტრიული დაშიფვრა',
+          explanation: 'AES-256 არის სიმეტრიული კრიპტოგრაფიული სტანდარტი მონაცემთა უსაფრთხო დაშიფვრისთვის.'
+        },
+        {
+          expertId: 'maxim',
+          field: 'კიბერუსაფრთხოება',
+          clue: 'მინიშნება: მხოლოდ პაროლი ხშირად საკმარისი არ არის, თუ შეტევა მოხდა.',
+          prompt: 'რატომ ზრდის მრავალფაქტორიანი ავთენტიფიკაცია (MFA) ანგარიშის დაცვას?',
+          options: ['დამატებითი დადასტურების ფაქტორს ითხოვს', 'ავტომატურად ცვლის IP მისამართს', 'თიშავს ბრაუზერის ქეშს', 'ზრდის ინტერნეტის სიჩქარეს'],
+          correctAnswer: 'დამატებითი დადასტურების ფაქტორს ითხოვს',
+          explanation: 'MFA მოითხოვს მინიმუმ ორ განსხვავებულ ფაქტორს, რაც მნიშვნელოვნად ამცირებს არაავტორიზებულ წვდომას.'
+        },
+        {
+          expertId: 'zviad',
+          field: 'სამართალი',
+          clue: 'მინიშნება: რისკზე დაფუძნებული მიდგომა ადგენს აკრძალულ და მაღალი რისკის სისტემებს.',
+          prompt: 'რა არის AI-ის სამართლებრივი რეგულირების ერთ-ერთი მთავარი პრინციპი?',
+          options: ['რისკის დონის პროპორციული ზედამხედველობა', 'ალგორითმების სრული აკრძალვა ყველა სფეროში', 'საავტორო უფლებების გაუქმება', 'მონაცემთა ანონიმიზაციის უგულებელყოფა'],
+          correctAnswer: 'რისკის დონის პროპორციული ზედამხედველობა',
+          explanation: 'თანამედროვე AI რეგულაცია ეფუძნება რისკის შეფასებას, გამჭვირვალობასა და ადამიანის კონტროლს.'
+        },
+        {
+          expertId: 'rati',
+          field: 'ფიზიკა-მათემატიკა & AI',
+          clue: 'მინიშნება: ტექსტური მოდელების სწავლებისას სიტყვები რიცხვით ვექტორებად გარდაიქმნება.',
+          prompt: 'რას უწოდებენ ტექსტის რიცხვით წარმოდგენას მანქანურ სწავლებაში?',
+          options: ['ემბედინგებს (Embeddings)', 'კომპილაციას', 'დეფრაგმენტაციას', 'პინგვინგს'],
+          correctAnswer: 'ემბედინგებს (Embeddings)',
+          explanation: 'ემბედინგები სიტყვებსა და ფრაზებს ვექტორულ სივრცეში ათავსებს სემანტიკური სიახლოვის დასადგენად.'
+        },
+        {
+          expertId: 'rati',
+          field: 'ფიზიკა-მათემატიკა & AI',
+          clue: 'მინიშნება: ეს პრობლემა ჩნდება, როცა მოდელი ზედმეტად იმახსოვრებს სასწავლო მაგალითებს.',
+          prompt: 'რას ნიშნავს გადასწავლება (Overfitting) AI მოდელის ტრენინგში?',
+          options: ['სასწავლო მონაცემებზე ზედმეტ მორგებას', 'მონაცემთა ბაზის წაშლას', 'პროცესორის გაგრილებას', 'კოდის სინტაქსურ შეცდომას'],
+          correctAnswer: 'სასწავლო მონაცემებზე ზედმეტ მორგებას',
+          explanation: 'გადასწავლებისას მოდელი კარგად მუშაობს მხოლოდ ნაცნობ მაგალითებზე და სუსტად — ახალ მონაცემებზე.'
+        },
+        {
+          expertId: 'tea',
+          field: 'განათლება და ტექნოლოგიები',
+          clue: 'მინიშნება: ღია მონაცემთა ბაზა საშუალებას აძლევს საზოგადოებას ჩაწეროს და გადაამოწმოს ფრაზები.',
+          prompt: 'რა არის Common Voice პროექტის ძირითადი ღირებულება ენობრივი AI-ისთვის?',
+          options: ['ღია და მრავალფეროვანი ხმოვანი მონაცემები', 'მხოლოდ 3D გრაფიკის რენდერი', 'ქსელური ფაიერვოლის კონფიგურაცია', 'ბლოკჩეინ მაინინგი'],
+          correctAnswer: 'ღია და მრავალფეროვანი ხმოვანი მონაცემები',
+          explanation: 'Common Voice აგროვებს ღია ხმოვან კორპუსს, რაც ამარტივებს მეტყველების ამომცნობი სისტემების შექმნას.'
+        },
+        {
+          expertId: 'gigi',
+          field: 'ხელოვნური ინტელექტის ასოციაცია',
+          clue: 'მინიშნება: გაიხსენეთ, რას ნიშნავს „ჰალუცინაცია“ დიდ ენობრივ მოდელებში.',
+          prompt: 'რას ნიშნავს AI მოდელის „ჰალუცინაცია“?',
+          options: ['დამაჯერებლად გადმოცემულ, მაგრამ ფაქტობრივად მცდარ პასუხს', 'მონიტორის სიკაშკაშის ცვლილებას', 'ინტერნეტის გათიშვას', 'ფაილის ფორმატის შეცვლას'],
+          correctAnswer: 'დამაჯერებლად გადმოცემულ, მაგრამ ფაქტობრივად მცდარ პასუხს',
+          explanation: 'ჰალუცინაციისას მოდელი ქმნის სტატისტიკურად სავარაუდო, თუმცა გადაუმოწმებელ ან მცდარ ინფორმაციას.'
+        },
+        {
+          expertId: 'gigi',
+          field: 'ხელოვნური ინტელექტის ასოციაცია',
+          clue: 'მინიშნება: კონტექსტის დამატება გარე წყაროებიდან ამცირებს მოდელის შეცდომებს.',
+          prompt: 'რა არის RAG (Retrieval-Augmented Generation) არქიტექტურის მიზანი?',
+          options: ['გარე წყაროებიდან მოძიებული ფაქტების გამოყენება პასუხში', 'სურათების ფერების ინვერსია', 'კლავიატურის განლაგების შეცვლა', 'სარეზერვო კვების წყაროს ჩართვა'],
+          correctAnswer: 'გარე წყაროებიდან მოძიებული ფაქტების გამოყენება პასუხში',
+          explanation: 'RAG აერთიანებს დოკუმენტების ძიებასა და გენერაციას, რათა პასუხები უფრო ზუსტი და გადამოწმებადი იყოს.'
+        },
+        {
+          expertId: 'nikoloz',
+          field: 'კლიმატი და ატმოსფერო',
+          clue: 'მინიშნება: დააკვირდით განსხვავებას მოკლევადიან ამინდსა და გრძელვადიან ტენდენციებს შორის.',
+          prompt: 'რით განსხვავდება კლიმატი ამინდისგან?',
+          options: ['კლიმატი მრავალწლიანი საშუალო რეჟიმია, ამინდი — მოკლევადიანი მდგომარეობა', 'კლიმატი მხოლოდ ოკეანეს ეხება', 'ამინდი მხოლოდ თანამგზავრით იზომება', 'განსხვავება არ არსებობს'],
+          correctAnswer: 'კლიმატი მრავალწლიანი საშუალო რეჟიმია, ამინდი — მოკლევადიანი მდგომარეობა',
+          explanation: 'კლიმატი აღწერს ატმოსფეროს გრძელვადიან (ჩვეულებრივ 30+ წლიან) სტატისტიკურ მახასიათებლებს.'
+        },
+        {
+          expertId: 'nikoloz',
+          field: 'კლიმატი და ატმოსფერო',
+          clue: 'მინიშნება: რა იზომება ატმოსფერული სენსორებითა და დისტანციური ზონდირებით?',
+          prompt: 'რას იძლევა სატელიტური დისტანციური ზონდირება კლიმატის კვლევაში?',
+          options: ['გლობალური ტემპერატურის, აირებისა და საფარის მონიტორინგს', 'მხოლოდ მიწისქვეშა წყლის ბურღვას', 'ტექსტური თარგმანის სიჩქარეს', 'საბანკო ტრანზაქციების აუდიტს'],
+          correctAnswer: 'გლობალური ტემპერატურის, აირებისა და საფარის მონიტორინგს',
+          explanation: 'სატელიტები უზრუნველყოფენ დედამიწის ზედაპირისა და ატმოსფეროს უწყვეტ, ფართომასშტაბიან დაკვირვებას.'
+        },
+        {
+          expertId: 'avtandil',
+          field: 'რობოტიკა და ინჟინერია',
+          clue: 'მინიშნება: სენსორი აღიქვამს გარემოს, ხოლო ეს კომპონენტი ასრულებს ფიზიკურ მოქმედებას.',
+          prompt: 'რა ფუნქციას ასრულებს აქტუატორი რობოტიკულ სისტემაში?',
+          options: ['ელექტრულ/კონტროლის სიგნალს გარდაქმნის მექანიკურ მოძრაობად', 'ინახავს HTML ფაილებს', 'ამოწმებს SSL სერტიფიკატს', 'ადგენს საგადასახადო დეკლარაციას'],
+          correctAnswer: 'ელექტრულ/კონტროლის სიგნალს გარდაქმნის მექანიკურ მოძრაობად',
+          explanation: 'აქტუატორები (მაგ. სერვოძრავები) რობოტის სახსრებსა და მანიპულატორებს ამოძრავებენ.'
+        },
+        {
+          expertId: 'celestino',
+          field: 'VR და იმერსიული ტექნოლოგიები',
+          clue: 'მინიშნება: კომფორტული VR გამოცდილებისთვის მნიშვნელოვანია კადრების სტაბილური სიხშირე და დაბალი დაყოვნება.',
+          prompt: 'რატომ არის კრიტიკული დაბალი ლატენტურობა (Latency) VR სიმულაციებში?',
+          options: ['ამცირებს ვიზუალურ-ვესტიბულურ დისკომფორტსა და დაგვიანებას', 'ზრდის ელემენტის ტევადობას', 'თიშავს 3D ტექსტურებს', 'ცვლის სასწავლო პროგრამის კანონს'],
+          correctAnswer: 'ამცირებს ვიზუალურ-ვესტიბულურ დისკომფორტსა და დაგვიანებას',
+          explanation: 'თავის მოძრაობასა და გამოსახულების განახლებას შორის დაგვიანების შემცირება ქმნის რეალისტურ და კომფორტულ VR გარემოს.'
+        }
+      ];
+
+      const extraQuestions = domainItems.map((item) => {
+        const expert = byId[item.expertId] || EXPERTS[0];
+        return {
+          expert,
+          field: item.field,
+          clue: item.clue,
+          speaker: `${expert.name} მეკითხება:`,
+          prompt: item.prompt,
+          options: shuffle(item.options),
+          correctAnswer: item.correctAnswer,
+          explanation: item.explanation
+        };
+      });
+
+      return [...baseQuestions, ...extraQuestions];
+    }
+
+    // ===== 3. localStorage + საერთო ღრუბლოვანი სინქრონიზაცია (ფოტოები და შეფასების ბანკი) =====
+    const BANK_KEY = 'leaders_quiz_bank_v1';
+    const PHOTO_KEY = 'leaders_custom_photos_v1';
+    let sharedDb = null;
+    let sharedAppId = 'default-app-id';
+    let sharedUser = null;
+
+    function loadPhotos() {
+      try {
+        return JSON.parse(localStorage.getItem(PHOTO_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function savePhotos(photos) {
+      try {
+        localStorage.setItem(PHOTO_KEY, JSON.stringify(photos));
+      } catch (e) {
+        console.error('Failed to save photos locally:', e);
+      }
+    }
+
+    function compressImageDataUrl(file, maxSize = 640, quality = 0.78) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch {
+              resolve(reader.result);
+            }
+          };
+          img.onerror = () => resolve(reader.result);
+          img.src = reader.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function syncPhotoToCloud(expertId, dataUrl) {
+      if (!sharedDb || !sharedUser) return;
+      try {
+        const { doc, setDoc, deleteDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+        const ref = doc(sharedDb, 'artifacts', sharedAppId, 'public', 'data', 'expert_photos', expertId);
+        if (dataUrl) {
+          await setDoc(ref, { expertId, dataUrl, updatedAt: Date.now() });
+        } else {
+          await deleteDoc(ref);
+        }
+      } catch (err) {
+        console.error('Cloud photo sync failed:', err);
+      }
+    }
+
+    async function initSharedPhotos() {
+      try {
+        if (typeof __firebase_config === 'undefined') return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        sharedAppId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+        const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+        const { getFirestore, collection, onSnapshot } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        sharedDb = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        sharedUser = auth.currentUser;
+        if (!sharedUser) return;
+
+        const colRef = collection(sharedDb, 'artifacts', sharedAppId, 'public', 'data', 'expert_photos');
+        onSnapshot(colRef, (snap) => {
+          const merged = loadPhotos();
+          snap.forEach((d) => {
+            const data = d.data();
+            if (data?.expertId && data?.dataUrl) {
+              merged[data.expertId] = data.dataUrl;
+            }
+          });
+          savePhotos(merged);
+          if (document.getElementById('gallery-tab')?.classList.contains('active')) {
+            renderGallery();
+          }
+          if (document.getElementById('quiz-active')?.style.display !== 'none' && state.pool?.length) {
+            const currentQ = state.pool[state.currentIndex];
+            if (currentQ) {
+              document.getElementById('portrait-container').innerHTML = getExpertMediaHTML(currentQ.expert);
+            }
+          }
+        }, (err) => console.error('Photo snapshot error:', err));
+      } catch (err) {
+        console.error('Shared photo init error:', err);
+      }
+    }
+
+    function getExpertMediaHTML(expert) {
+      const photos = loadPhotos();
+      if (photos[expert.id]) {
+        return `<img src="${photos[expert.id]}" alt="${expert.name}" />`;
+      }
+      return expert.svg;
+    }
+
+    function loadBank() {
+      try {
+        const raw = localStorage.getItem(BANK_KEY);
+        if (!raw) {
+          const sample = [
+            {
+              id: 'sample-1',
+              name: 'გიორგი მაისურაძე',
+              studentClass: 'სტუდენტი',
+              date: '2026-12-19 11:30',
+              score: 7.75,
+              total: 8,
+              percent: 97,
+              timeSec: 48,
+              hintsUsed: 1,
+              strongFields: EXPERTS.map(e => e.field),
+              missedTopics: [],
+              badge: 'ინოვაციების ლიდერი',
+              aiFeedback: 'ბრწყინვალე შედეგი! შესანიშნავად იცნობთ თანამედროვე ლიდერებსა და მკვლევრებს.'
+            }
+          ];
+          localStorage.setItem(BANK_KEY, JSON.stringify(sample));
+          return sample;
+        }
+        return JSON.parse(raw);
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBank(bank) {
+      try {
+        localStorage.setItem(BANK_KEY, JSON.stringify(bank));
+      } catch (e) {
+        console.error('Failed to save bank:', e);
+      }
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ===== 5. ჩაშენებული AI შემფასებელი =====
+    function evaluateWithAI({ name, score, total, timeSec, hintsUsed, results }) {
+      const percent = Math.max(0, Math.round((score / total) * 100));
+      const fieldStats = {};
+      const missedTopics = [];
+
+      results.forEach(r => {
+        if (!fieldStats[r.field]) fieldStats[r.field] = { ok: 0, all: 0 };
+        fieldStats[r.field].all += 1;
+        if (r.isCorrect) fieldStats[r.field].ok += 1;
+        else missedTopics.push(r.expertName);
+      });
+
+      const strongFields = Object.keys(fieldStats).filter(f => fieldStats[f].ok / fieldStats[f].all >= 0.75);
+      const weakFields = Object.keys(fieldStats).filter(f => fieldStats[f].ok / fieldStats[f].all < 0.75);
+
+      let badge = 'ცნობისმოყვარე მკვლევარი';
+      let medal = '💡';
+      let summary = '';
+
+      if (percent >= 90) {
+        badge = 'ინოვაციების ლიდერი';
+        medal = '🏆';
+        summary = `${name}, ეს არის ბრწყინვალე შედეგი (${percent}%)! შესანიშნავად იცნობთ საქართველოს თანამედროვე ლიდერებსა და მკვლევრებს.`;
+      } else if (percent >= 75) {
+        badge = 'ციფრული ეპოქის მცოდნე';
+        medal = '🥇';
+        summary = `ყოჩაღ, ${name}! შენი შედეგი (${percent}%) ძალიან მაღალია. კარგად არჩევთ დარგებსა და ექსპერტების როლებს.`;
+      } else if (percent >= 50) {
+        badge = 'განვითარებაზე ორიენტირებული';
+        medal = '🥈';
+        summary = `კარგი მცდელობაა, ${name}! გადახედეთ „ექსპერტების გალერეას“ და შემდეგ ცდაზე აუცილებლად გააუმჯობესებთ შედეგს.`;
+      } else {
+        badge = 'დამწყები აღმომჩენი';
+        medal = '🌱';
+        summary = `არაუშავს, ${name}! გაეცანით გალერეაში რვავე ექსპერტის ბიოგრაფიას და სცადეთ ტესტის ხელახლა გავლა!`;
+      }
+
+      const avgPerQ = Math.round(timeSec / total);
+      const speedNote = avgPerQ <= 7
+        ? `სწრაფი რეაქცია (${avgPerQ} წმ/კითხვა).`
+        : avgPerQ <= 15
+        ? `დაბალანსებული ტემპი (${avgPerQ} წმ/კითხვა).`
+        : `გააზრებული, მშვიდი ტემპი (${avgPerQ} წმ/კითხვა).`;
+
+      const hintNote = hintsUsed === 0
+        ? 'სრულიად დამოუკიდებელი მუშაობა (0 მინიშნება)! 🌟'
+        : `გამოყენებულია ${hintsUsed} მინიშნება.`;
+
+      const uniqueMissed = [...new Set(missedTopics)];
+      const recommendation = uniqueMissed.length
+        ? `გირჩევთ გადახედოთ შემდეგი ექსპერტების პროფილებს: ${uniqueMissed.join(', ')}.`
+        : 'შეცდომა არ დაგიშვიათ! სცადეთ დროის რეკორდის გაუმჯობესება.';
+
+      return { percent, badge, medal, summary, speedNote, hintNote, strongFields, weakFields, missedTopics: uniqueMissed, recommendation };
+    }
+
+    // ===== 6. აპლიკაციის მდგომარეობა და ნავიგაცია =====
+    const state = {
+      studentName: '',
+      studentClass: '',
+      pool: [],
+      currentIndex: 0,
+      score: 0,
+      hintsUsed: 0,
+      hintUsedThisQ: false,
+      answers: [],
+      startTime: 0,
+      timerInterval: null,
+      answered: false
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    const headerPinBtn = document.getElementById('header-pin-btn');
+    if (headerPinBtn) {
+      headerPinBtn.addEventListener('click', () => {
+        switchTab('admin-tab');
+        setTimeout(() => {
+          const pinInput = document.getElementById('admin-pin-input') || document.getElementById('admin-new-pin-input');
+          if (pinInput) pinInput.focus();
+        }, 50);
+      });
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+      if (tabId === 'bank-tab') renderBank();
+      if (tabId === 'gallery-tab') renderGallery();
+      if (tabId === 'contest-tab') renderContestTab();
+      if (tabId === 'library-tab') renderLibrary();
+      if (tabId === 'videos-tab') renderVideos();
+      if (tabId === 'resources-tab') renderResources();
+      if (tabId === 'admin-tab') renderAdminTab();
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // ===== 7. ტესტის ლოგიკა =====
+    document.getElementById('start-quiz-btn').addEventListener('click', () => {
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      const err = document.getElementById('name-error');
+
+      if (!nameInput.value.trim()) {
+        err.style.display = 'block';
+        nameInput.focus();
+        return;
+      }
+      err.style.display = 'none';
+
+      state.studentName = nameInput.value.trim();
+      state.studentClass = classInput.value;
+      state.pool = buildQuestions();
+      state.currentIndex = 0;
+      state.score = 0;
+      state.hintsUsed = 0;
+      state.answers = [];
+      state.startTime = Date.now();
+
+      document.getElementById('quiz-intro').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-active').style.display = 'block';
+      document.getElementById('active-student-badge').textContent = `👤 ${state.studentName} (${state.studentClass})`;
+
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+        document.getElementById('timer-badge').textContent = `⏱️ ${formatTime(elapsed)}`;
+      }, 500);
+
+      renderQuestion();
+    });
+
+    function renderQuestion() {
+      const q = state.pool[state.currentIndex];
+      state.answered = false;
+      state.hintUsedThisQ = false;
+
+      document.getElementById('question-counter').textContent = `კითხვა ${state.currentIndex + 1} / ${state.pool.length}`;
+      document.getElementById('score-badge').textContent = `⭐ ქულა: ${Number(state.score.toFixed(2))}`;
+      document.getElementById('hint-count-badge').textContent = `💡 მინიშნება: ${state.hintsUsed}`;
+      document.getElementById('progress-bar').style.width = `${(state.currentIndex / state.pool.length) * 100}%`;
+      document.getElementById('portrait-container').innerHTML = getExpertMediaHTML(q.expert);
+
+      const clueEl = document.getElementById('portrait-clue');
+      const clueBtn = document.getElementById('show-clue-btn');
+      clueEl.style.display = 'none';
+      clueEl.textContent = q.clue.replace(/^მინიშნება:\s*/i, '');
+      clueBtn.style.display = 'inline-flex';
+      clueBtn.disabled = false;
+
+      document.getElementById('question-field').textContent = `დარგი: ${q.field}`;
+      document.getElementById('speaker-banner').textContent = `🎙️ ${q.speaker}`;
+      document.getElementById('question-text').textContent = q.prompt;
+
+      const factBox = document.getElementById('fact-box');
+      factBox.style.display = 'none';
+      factBox.className = 'fact-box';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const letters = ['ა', 'ბ', 'გ', 'დ'];
+      const optionsEl = document.getElementById('options-container');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+        btn.addEventListener('click', () => handleAnswer(opt, btn));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById('show-clue-btn').addEventListener('click', () => {
+      if (state.hintUsedThisQ || state.answered) return;
+      state.hintUsedThisQ = true;
+      state.hintsUsed += 1;
+      document.getElementById('portrait-clue').style.display = 'block';
+      document.getElementById('show-clue-btn').disabled = true;
+      document.getElementById('show-clue-btn').style.display = 'none';
+      document.getElementById('hint-count-badge').textContent = `💡 მინიშნება: ${state.hintsUsed}`;
+    });
+
+    function handleAnswer(selected, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.pool[state.currentIndex];
+      const isCorrect = selected === q.correctAnswer;
+      if (isCorrect) state.score += state.hintUsedThisQ ? 0.75 : 1;
+
+      state.answers.push({ expertName: q.correctAnswer, field: q.field, isCorrect });
+
+      document.getElementById('show-clue-btn').disabled = true;
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.disabled = true;
+        const text = btn.querySelector('span:last-child').textContent;
+        if (text === q.correctAnswer) btn.classList.add('correct');
+        else if (btn === clickedBtn && !isCorrect) btn.classList.add('wrong');
+      });
+
+      document.getElementById('score-badge').textContent = `⭐ ქულა: ${Number(state.score.toFixed(2))}`;
+      document.getElementById('progress-bar').style.width = `${((state.currentIndex + 1) / state.pool.length) * 100}%`;
+
+      const factBox = document.getElementById('fact-box');
+      factBox.classList.add(isCorrect ? 'correct-box' : 'wrong-box');
+      document.getElementById('fact-title').textContent = isCorrect
+        ? `✅ სწორია! ${q.correctAnswer}`
+        : `❌ არასწორია. სწორი პასუხია: ${q.correctAnswer}`;
+      document.getElementById('fact-text').textContent = q.explanation;
+      factBox.style.display = 'block';
+
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = state.currentIndex === state.pool.length - 1 ? 'შედეგების და AI შეფასების ნახვა →' : 'შემდეგი კითხვა →';
+      nextBtn.style.display = 'inline-flex';
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.pool.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      const timeSec = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
+      const finalScore = Number(state.score.toFixed(2));
+      const ai = evaluateWithAI({
+        name: state.studentName,
+        score: finalScore,
+        total: state.pool.length,
+        timeSec,
+        hintsUsed: state.hintsUsed,
+        results: state.answers
+      });
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const record = {
+        id: 'rec-' + Date.now(),
+        name: state.studentName,
+        studentClass: state.studentClass,
+        date: dateStr,
+        score: finalScore,
+        total: state.pool.length,
+        percent: ai.percent,
+        timeSec,
+        hintsUsed: state.hintsUsed,
+        strongFields: ai.strongFields,
+        missedTopics: ai.missedTopics,
+        badge: ai.badge,
+        aiFeedback: ai.summary
+      };
+
+      const bank = loadBank();
+      bank.unshift(record);
+      saveBank(bank);
+
+      document.getElementById('quiz-active').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+
+      document.getElementById('result-medal').textContent = ai.medal;
+      document.getElementById('result-greeting').textContent = `ყოჩაღ, ${state.studentName}!`;
+      document.getElementById('result-subtitle').textContent = `${state.studentClass} • შედეგი შენახულია შეფასების ბანკში.`;
+      document.getElementById('res-score').textContent = `${finalScore}/${state.pool.length}`;
+      document.getElementById('res-percent').textContent = `${ai.percent}%`;
+      document.getElementById('res-time').textContent = `${timeSec} წმ`;
+      document.getElementById('res-hints').textContent = `${state.hintsUsed}`;
+
+      document.getElementById('result-ai-panel').innerHTML = `
+        <div class="ai-header">
+          <div class="ai-icon">🤖</div>
+          <div>
+            <h3 style="color: var(--navy); font-size: 1.08rem;">AI შემფასებლის პერსონალური ანალიზი</h3>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">ავტომატური უკუკავშირი და რეკომენდაციები</div>
+          </div>
+        </div>
+        <div class="ai-title-tag">🏅 მინიჭებული ბეიჯი: ${ai.badge}</div>
+        <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">${ai.summary}</p>
+        <p style="font-size: 0.88rem; color: var(--accent); font-weight: 600;">⏱️ ${ai.speedNote} • 💡 ${ai.hintNote}</p>
+        <div class="ai-grid">
+          <div class="ai-subbox">
+            <h5>💪 ძლიერი დარგები</h5>
+            <p>${ai.strongFields.length ? ai.strongFields.join(', ') : 'სცადეთ ხელახლა დარგების გასამყარებლად.'}</p>
+          </div>
+          <div class="ai-subbox">
+            <h5>📌 AI რეკომენდაცია</h5>
+            <p>${ai.recommendation}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-intro').style.display = 'block';
+    });
+
+    document.getElementById('go-bank-btn').addEventListener('click', () => switchTab('bank-tab'));
+
+    // ===== 8. შეფასების ბანკი =====
+    function renderBank() {
+      const bank = loadBank();
+      const search = document.getElementById('bank-search').value.trim().toLowerCase();
+      const classSelect = document.getElementById('bank-filter-class');
+      const sortMode = document.getElementById('bank-sort').value;
+      const selectedClass = classSelect.value;
+
+      const classes = [...new Set(bank.map(r => r.studentClass))];
+      classSelect.innerHTML = `<option value="ALL">ყველა ჯგუფი</option>` +
+        classes.map(c => `<option value="${c}" ${c === selectedClass ? 'selected' : ''}>${c}</option>`).join('');
+
+      let filtered = bank.filter(r => {
+        const matchClass = selectedClass === 'ALL' || r.studentClass === selectedClass;
+        const matchSearch = !search ||
+          r.name.toLowerCase().includes(search) ||
+          r.studentClass.toLowerCase().includes(search) ||
+          (r.badge || '').toLowerCase().includes(search);
+        return matchClass && matchSearch;
+      });
+
+      if (sortMode === 'percent_desc') filtered.sort((a, b) => b.percent - a.percent);
+      else if (sortMode === 'percent_asc') filtered.sort((a, b) => a.percent - b.percent);
+      else if (sortMode === 'time_asc') filtered.sort((a, b) => a.timeSec - b.timeSec);
+
+      document.getElementById('bank-total-attempts').textContent = bank.length;
+      if (bank.length > 0) {
+        const avgPct = Math.round(bank.reduce((s, r) => s + r.percent, 0) / bank.length);
+        const avgSec = Math.round(bank.reduce((s, r) => s + r.timeSec, 0) / bank.length);
+        const top = [...bank].sort((a, b) => b.percent - a.percent || a.timeSec - b.timeSec)[0];
+        document.getElementById('bank-avg-percent').textContent = `${avgPct}%`;
+        document.getElementById('bank-avg-time').textContent = `${avgSec} წმ`;
+        document.getElementById('bank-top-student').textContent = top.name;
+
+        document.getElementById('class-ai-summary').innerHTML = `
+          <p style="font-size: 0.92rem;">
+            <strong>🤖 AI შეჯამება:</strong> ბანკში დაფიქსირებულია <strong>${bank.length}</strong> შედეგი, საშუალო მაჩვენებლით <strong>${avgPct}%</strong>.
+          </p>
+        `;
+      } else {
+        document.getElementById('bank-avg-percent').textContent = '0%';
+        document.getElementById('bank-avg-time').textContent = '0 წმ';
+        document.getElementById('bank-top-student').textContent = '—';
+        document.getElementById('class-ai-summary').innerHTML = `<p style="font-size: 0.9rem;">შეფასების ბანკი ცარიელია.</p>`;
+      }
+
+      const tbody = document.getElementById('bank-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 2rem;">შედეგები არ მოიძებნა</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const cls = r.percent >= 75 ? 'score-high' : r.percent >= 50 ? 'score-mid' : 'score-low';
+        return `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.studentClass}</td>
+            <td>${r.date}</td>
+            <td>${r.score}/${r.total}</td>
+            <td><span class="score-pill ${cls}">${r.percent}%</span></td>
+            <td>${r.timeSec} წმ / 💡${r.hintsUsed || 0}</td>
+            <td><span style="font-size:0.82rem; font-weight:600; color: var(--accent);">${r.badge}</span></td>
+            <td style="white-space: nowrap;">
+              <button class="btn btn-outline" style="padding: 0.25rem 0.55rem; font-size:0.78rem;" onclick="openModal('${r.id}')">🤖 AI</button>
+              <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size:0.78rem;" onclick="deleteRecord('${r.id}')">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.deleteRecord = function(id) {
+      saveBank(loadBank().filter(r => r.id !== id));
+      renderBank();
+    };
+
+    document.getElementById('bank-search').addEventListener('input', renderBank);
+    document.getElementById('bank-filter-class').addEventListener('change', renderBank);
+    document.getElementById('bank-sort').addEventListener('change', renderBank);
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const bank = loadBank();
+      const headers = ['მონაწილე', 'ჯგუფი', 'თარიღი', 'ქულა', 'სულ', 'პროცენტი(%)', 'დრო(წმ)', 'მინიშნება', 'AI ბეიჯი', 'AI უკუკავშირი'];
+      const rows = bank.map(r => [
+        r.name, r.studentClass, r.date, r.score, r.total, r.percent, r.timeSec, r.hintsUsed || 0, r.badge, (r.aiFeedback || '').replace(/,/g, ';')
+      ]);
+      const csvContent = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'შეფასების_ბანკი_ლიდერები.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('reset-bank-btn').addEventListener('click', () => {
+      saveBank([]);
+      renderBank();
+    });
+
+    window.openModal = function(id) {
+      const record = loadBank().find(r => r.id === id);
+      if (!record) return;
+      document.getElementById('modal-title').textContent = `🤖 AI შეფასება — ${record.name}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="ai-title-tag">🏅 ${record.badge}</div>
+        <p style="margin-bottom: 0.75rem;"><strong>ჯგუფი:</strong> ${record.studentClass} • <strong>ქულა:</strong> ${record.score}/${record.total} (${record.percent}%) • <strong>დრო:</strong> ${record.timeSec} წმ</p>
+        <p style="margin-bottom: 0.75rem; background: var(--bg-soft); padding: 0.85rem; border-radius: 10px;">${record.aiFeedback}</p>
+        <p style="font-size: 0.9rem;"><strong>💪 ძლიერი დარგები:</strong> ${record.strongFields?.length ? record.strongFields.join(', ') : 'არ არის დაფიქსირებული'}</p>
+      `;
+      document.getElementById('ai-modal').classList.add('open');
+    };
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      document.getElementById('ai-modal').classList.remove('open');
+    });
+
+    document.getElementById('ai-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'ai-modal') {
+        e.currentTarget.classList.remove('open');
+      }
+    });
+
+    // ===== 9. ექსპერტების გალერეა + რეალური ფოტოს ატვირთვა =====
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const photos = loadPhotos();
+
+      grid.innerHTML = EXPERTS.map(e => `
+        <article class="bio-card">
+          <div class="bio-portrait">${getExpertMediaHTML(e)}</div>
+          <div class="bio-body">
+            <span class="field-tag" style="width: fit-content;">${e.field}</span>
+            <h3>${e.name}</h3>
+            <div class="bio-role">${e.role}</div>
+            <p>${e.bio}</p>
+            <p style="font-size: 0.82rem; color: var(--navy);"><strong>მიმართულებები:</strong> ${e.achievements}</p>
+            <div class="upload-actions">
+              <label class="btn btn-accent" style="padding: 0.45rem 0.85rem; font-size: 0.82rem; cursor: pointer;">
+                📷 ატვირთე სურათი
+                <input type="file" accept="image/*" class="file-input-hidden" data-expert-id="${e.id}" />
+              </label>
+              ${photos[e.id] ? `<button class="btn btn-outline" style="padding: 0.45rem 0.75rem; font-size: 0.8rem;" onclick="resetPhoto('${e.id}')">↩️ ნაგულისხმევი</button>` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('input[type="file"]').forEach(input => {
+        input.addEventListener('change', async (ev) => {
+          const file = ev.target.files?.[0];
+          const expertId = ev.target.dataset.expertId;
+          if (!file || !expertId) return;
+          const compressed = await compressImageDataUrl(file);
+          if (!compressed) return;
+          const current = loadPhotos();
+          current[expertId] = compressed;
+          savePhotos(current);
+          await syncPhotoToCloud(expertId, compressed);
+          renderGallery();
+        });
+      });
+    }
+
+    window.resetPhoto = async function(expertId) {
+      const current = loadPhotos();
+      delete current[expertId];
+      savePhotos(current);
+      await syncPhotoToCloud(expertId, null);
+      renderGallery();
+    };
+
+    // ===== 10. კონკურსის ტაბი (ბანერი + განაცხადები) =====
+    const CONTEST_BANNER_KEY = 'contest_banner_v1';
+    const CONTEST_SUBMISSIONS_KEY = 'contest_submissions';
+    const CONTEST_DEADLINE_KEY = 'contest_deadline_v1';
+    const DEFAULT_DEADLINE = '4 მარტიდან — 31 მარტის ჩათვლით';
+
+    function applyContestDeadline() {
+      const tag = document.getElementById('contest-deadline-tag');
+      if (!tag) return;
+      const saved = localStorage.getItem(CONTEST_DEADLINE_KEY) || DEFAULT_DEADLINE;
+      tag.textContent = `🗓️ რეგისტრაცია: ${saved}`;
+    }
+
+    function loadContestSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(CONTEST_SUBMISSIONS_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveContestSubmissions(items) {
+      try {
+        localStorage.setItem(CONTEST_SUBMISSIONS_KEY, JSON.stringify(items));
+      } catch (e) {
+        console.error('Failed to save contest submissions:', e);
+      }
+    }
+
+    function applyContestBanner() {
+      const img = document.getElementById('contest-banner-img');
+      const fallback = document.getElementById('contest-banner-fallback');
+      if (!img) return;
+      const saved = localStorage.getItem(CONTEST_BANNER_KEY);
+      if (saved) {
+        img.src = saved;
+        img.style.display = 'block';
+        if (fallback) fallback.style.display = 'none';
+      }
+    }
+
+    function renderContestTab() {
+      applyContestBanner();
+      applyContestDeadline();
+
+      const bannerLabel = document.getElementById('contest-banner-upload-label');
+      const deadlineBtn = document.getElementById('edit-deadline-btn');
+      const clearBtn = document.getElementById('clear-contest-btn');
+      if (bannerLabel) bannerLabel.style.display = adminAuthenticated ? 'inline-flex' : 'none';
+      if (deadlineBtn) deadlineBtn.style.display = adminAuthenticated ? 'inline-flex' : 'none';
+      if (clearBtn) clearBtn.style.display = adminAuthenticated ? 'inline-flex' : 'none';
+
+      const tbody = document.getElementById('contest-tbody');
+      if (!tbody) return;
+      const items = loadContestSubmissions();
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color: var(--text-muted); padding: 1.5rem;">განაცხადები ჯერ არ არის შენახული.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = items.map(item => `
+        <tr>
+          <td><strong>${item.name}</strong></td>
+          <td>${item.role}</td>
+          <td>${item.hero}</td>
+          <td style="max-width: 240px;">${item.idea}</td>
+          <td>${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">ბმული ↗</a>` : '—'}</td>
+          <td>${item.date}</td>
+          <td>${adminAuthenticated ? `<button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.78rem;" onclick="deleteContestSubmission('${item.id}')">🗑️</button>` : '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    window.deleteContestSubmission = function(id) {
+      saveContestSubmissions(loadContestSubmissions().filter(i => i.id !== id));
+      renderContestTab();
+    };
+
+    const bannerInput = document.getElementById('contest-banner-input');
+    if (bannerInput) {
+      bannerInput.addEventListener('change', (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            localStorage.setItem(CONTEST_BANNER_KEY, reader.result);
+          } catch (e) {
+            console.error('Banner save failed:', e);
+          }
+          applyContestBanner();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const contestForm = document.getElementById('contest-form');
+    if (contestForm) {
+      contestForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const role = document.getElementById('c-role').value;
+        const hero = document.getElementById('c-hero').value;
+        const link = document.getElementById('c-link').value.trim();
+        const idea = document.getElementById('c-idea').value.trim();
+        if (!name || !idea) return;
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        const items = loadContestSubmissions();
+        items.unshift({ id: 'sub-' + Date.now(), name, role, hero, link, idea, date: dateStr });
+        saveContestSubmissions(items);
+
+        contestForm.reset();
+        const msg = document.getElementById('contest-msg');
+        if (msg) {
+          msg.textContent = '✅ განაცხადი წარმატებით შეინახა!';
+          setTimeout(() => { msg.textContent = ''; }, 3000);
+        }
+        renderContestTab();
+      });
+    }
+
+    const clearContestBtn = document.getElementById('clear-contest-btn');
+    if (clearContestBtn) {
+      clearContestBtn.addEventListener('click', () => {
+        saveContestSubmissions([]);
+        renderContestTab();
+      });
+    }
+
+    // კონკურსზე რეგისტრაციის ვადის რედაქტირება
+    const editDeadlineBtn = document.getElementById('edit-deadline-btn');
+    const editDeadlineBox = document.getElementById('edit-deadline-box');
+    const deadlineInput = document.getElementById('deadline-input');
+    const saveDeadlineBtn = document.getElementById('save-deadline-btn');
+    const cancelDeadlineBtn = document.getElementById('cancel-deadline-btn');
+
+    if (editDeadlineBtn && editDeadlineBox && deadlineInput) {
+      editDeadlineBtn.addEventListener('click', () => {
+        deadlineInput.value = localStorage.getItem(CONTEST_DEADLINE_KEY) || DEFAULT_DEADLINE;
+        editDeadlineBox.style.display = 'flex';
+        deadlineInput.focus();
+      });
+    }
+    if (saveDeadlineBtn && editDeadlineBox && deadlineInput) {
+      saveDeadlineBtn.addEventListener('click', () => {
+        const val = deadlineInput.value.trim();
+        if (val) {
+          try {
+            localStorage.setItem(CONTEST_DEADLINE_KEY, val);
+          } catch (e) {
+            console.error('Deadline save failed:', e);
+          }
+        }
+        editDeadlineBox.style.display = 'none';
+        applyContestDeadline();
+      });
+    }
+    if (cancelDeadlineBtn && editDeadlineBox) {
+      cancelDeadlineBtn.addEventListener('click', () => {
+        editDeadlineBox.style.display = 'none';
+      });
+    }
+
+    // ===== 11. ანიმაციების ბიბლიოთეკა =====
+    const LIBRARY_KEY = 'animations_library_v1';
+
+    function loadLibrary() {
+      try {
+        return JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLibrary(items) {
+      try {
+        localStorage.setItem(LIBRARY_KEY, JSON.stringify(items));
+      } catch (e) {
+        console.error('Failed to save library:', e);
+      }
+    }
+
+    function getEmbedHTML(url) {
+      if (!url) return '';
+      try {
+        const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/);
+        if (ytMatch) {
+          return `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#0f172a;">
+            <iframe src="https://www.youtube.com/embed/${ytMatch[1]}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe>
+          </div>`;
+        }
+        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+          return `<video controls style="width:100%;border-radius:10px;background:#0f172a;max-height:220px;" src="${url}"></video>`;
+        }
+      } catch (e) {
+        console.error('Embed parse error:', e);
+      }
+      return `<div style="background:linear-gradient(135deg,var(--navy) 0%,var(--accent) 100%);color:#fff;border-radius:10px;padding:1.75rem 1rem;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.25rem;">🎬</div>
+        <div style="font-size:0.84rem;opacity:0.9;">გარე ვიდეო / ანიმაცია</div>
+      </div>`;
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById('library-grid');
+      const searchEl = document.getElementById('lib-search');
+      const filterEl = document.getElementById('lib-filter-hero');
+      if (!grid) return;
+
+      const items = loadLibrary();
+      const search = (searchEl?.value || '').trim().toLowerCase();
+      const selectedHero = filterEl?.value || 'ALL';
+
+      if (filterEl) {
+        const heroes = [...new Set(items.map(i => i.hero).filter(Boolean))];
+        filterEl.innerHTML = `<option value="ALL">ყველა პროფესორი / თემა</option>` +
+          heroes.map(h => `<option value="${h}" ${h === selectedHero ? 'selected' : ''}>${h}</option>`).join('');
+      }
+
+      const filtered = items.filter(item => {
+        const matchHero = selectedHero === 'ALL' || item.hero === selectedHero;
+        const matchSearch = !search ||
+          item.title.toLowerCase().includes(search) ||
+          item.author.toLowerCase().includes(search) ||
+          (item.desc || '').toLowerCase().includes(search);
+        return matchHero && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1 / -1;text-align:center;color:var(--text-muted);padding:2rem;">
+          ბიბლიოთეკაში ანიმაციები ჯერ არ არის დამატებული. გამოიყენეთ ზემოთ მოცემული ფორმა!
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="bio-card">
+          <div style="padding:0.75rem 0.75rem 0;" id="lib-media-${item.id}">${item.videoId ? '<div style="padding:1.5rem;text-align:center;color:var(--text-muted);background:var(--bg-soft);border-radius:10px;">⏳ ვიდეო იტვირთება...</div>' : getEmbedHTML(item.url)}</div>
+          <div class="bio-body">
+            <span class="field-tag" style="width:fit-content;">${item.hero}</span>
+            <h3>${item.title}</h3>
+            <div class="bio-role">👤 ავტორი: ${item.author}</div>
+            ${item.desc ? `<p>${item.desc}</p>` : ''}
+            <div style="font-size:0.78rem;color:var(--text-muted);">📅 ${item.date}</div>
+            <div class="upload-actions">
+              ${item.videoId
+                ? `<a id="lib-dl-${item.id}" class="btn btn-outline" style="padding:0.45rem 0.85rem;font-size:0.82rem;">⬇️ ჩამოტვირთვა</a>`
+                : `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="padding:0.45rem 0.85rem;font-size:0.82rem;">▶️ ნახვა ↗</a>`}
+              <button class="btn btn-danger" style="padding:0.45rem 0.7rem;font-size:0.8rem;" onclick="deleteLibraryItem('${item.id}')">🗑️</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // IndexedDB-დან ატვირთული ფაილების ჩასმა ბარათებში
+      filtered.filter(i => i.videoId).forEach(async (item) => {
+        try {
+          const all = await getAllVideos();
+          const rec = all.find(v => v.id === item.videoId);
+          const mediaEl = document.getElementById(`lib-media-${item.id}`);
+          const dlEl = document.getElementById(`lib-dl-${item.id}`);
+          if (rec && mediaEl) {
+            const blobUrl = URL.createObjectURL(rec.blob);
+            mediaEl.innerHTML = `<video controls style="width:100%;border-radius:10px;background:#0f172a;max-height:220px;" src="${blobUrl}"></video>`;
+            if (dlEl) {
+              dlEl.href = blobUrl;
+              dlEl.download = rec.fileName || 'animation.mp4';
+            }
+          }
+        } catch (err) {
+          console.error('Failed to load library video blob:', err);
+        }
+      });
+    }
+
+    window.deleteLibraryItem = async function(id) {
+      const items = loadLibrary();
+      const target = items.find(i => i.id === id);
+      if (target && target.videoId) {
+        try { await deleteVideoRecord(target.videoId); } catch (e) { console.error(e); }
+      }
+      saveLibrary(items.filter(i => i.id !== id));
+      renderLibrary();
+    };
+
+    const libForm = document.getElementById('library-form');
+    const libFileInput = document.getElementById('lib-file');
+    const libFileName = document.getElementById('lib-file-name');
+    if (libFileInput && libFileName) {
+      libFileInput.addEventListener('change', () => {
+        libFileName.textContent = libFileInput.files?.[0]?.name || 'ფაილი არ არის არჩეული';
+      });
+    }
+    if (libForm) {
+      libForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('lib-title').value.trim();
+        const author = document.getElementById('lib-author').value.trim();
+        const hero = document.getElementById('lib-hero').value;
+        const url = document.getElementById('lib-url').value.trim();
+        const fileInput = document.getElementById('lib-file');
+        const file = fileInput?.files?.[0];
+        const desc = document.getElementById('lib-desc').value.trim();
+        const msg = document.getElementById('lib-msg');
+
+        if (!title || !author) return;
+        if (!url && !file) {
+          if (msg) {
+            msg.style.color = 'var(--danger)';
+            msg.textContent = '⚠️ მიუთითეთ ბმული ან ატვირთეთ ვიდეო ფაილი.';
+            setTimeout(() => { msg.textContent = ''; msg.style.color = 'var(--success)'; }, 3500);
+          }
+          return;
+        }
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        let videoId = null;
+        if (file) {
+          if (msg) msg.textContent = '⏳ ვიდეო ინახება...';
+          videoId = 'libvid-' + Date.now();
+          try {
+            await saveVideoRecord({
+              id: videoId,
+              title,
+              author,
+              desc,
+              fileName: file.name,
+              blob: file,
+              date: dateStr,
+              createdAt: Date.now()
+            });
+          } catch (err) {
+            console.error('Library video save failed:', err);
+            if (msg) {
+              msg.style.color = 'var(--danger)';
+              msg.textContent = '❌ ვიდეო ფაილის შენახვა ვერ მოხერხდა.';
+            }
+            return;
+          }
+        }
+
+        const items = loadLibrary();
+        items.unshift({ id: 'anim-' + Date.now(), title, author, hero, url, videoId, desc, date: dateStr });
+        saveLibrary(items);
+
+        libForm.reset();
+        if (libFileName) libFileName.textContent = 'ფაილი არ არის არჩეული';
+        if (msg) {
+          msg.style.color = 'var(--success)';
+          msg.textContent = '✅ ანიმაცია წარმატებით დაემატა ბიბლიოთეკაში!';
+          setTimeout(() => { msg.textContent = ''; }, 3000);
+        }
+        renderLibrary();
+      });
+    }
+
+    const libSearch = document.getElementById('lib-search');
+    if (libSearch) libSearch.addEventListener('input', renderLibrary);
+
+    const libFilter = document.getElementById('lib-filter-hero');
+    if (libFilter) libFilter.addEventListener('change', renderLibrary);
+
+    const clearLibBtn = document.getElementById('clear-lib-btn');
+    if (clearLibBtn) {
+      clearLibBtn.addEventListener('click', () => {
+        saveLibrary([]);
+        renderLibrary();
+      });
+    }
+
+    // ===== 12. ვიდეოების ატვირთვა და შენახვა (IndexedDB) =====
+    const VIDEO_DB_NAME = 'uploaded_videos_db_v1';
+    const VIDEO_STORE_NAME = 'videos';
+
+    function openVideoDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(VIDEO_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(VIDEO_STORE_NAME)) {
+            db.createObjectStore(VIDEO_STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getAllVideos() {
+      try {
+        const db = await openVideoDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(VIDEO_STORE_NAME, 'readonly');
+          const store = tx.objectStore(VIDEO_STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => resolve((req.result || []).sort((a, b) => b.createdAt - a.createdAt));
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        console.error('Failed to load videos:', e);
+        return [];
+      }
+    }
+
+    async function saveVideoRecord(record) {
+      const db = await openVideoDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(VIDEO_STORE_NAME, 'readwrite');
+        tx.objectStore(VIDEO_STORE_NAME).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteVideoRecord(id) {
+      const db = await openVideoDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(VIDEO_STORE_NAME, 'readwrite');
+        tx.objectStore(VIDEO_STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function clearAllVideos() {
+      const db = await openVideoDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(VIDEO_STORE_NAME, 'readwrite');
+        tx.objectStore(VIDEO_STORE_NAME).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    let videoObjectUrls = [];
+
+    async function renderVideos() {
+      const clearBtn = document.getElementById('clear-vid-btn');
+      if (clearBtn) clearBtn.style.display = adminAuthenticated ? 'inline-flex' : 'none';
+
+      const grid = document.getElementById('videos-grid');
+      const searchEl = document.getElementById('vid-search');
+      if (!grid) return;
+
+      videoObjectUrls.forEach(u => URL.revokeObjectURL(u));
+      videoObjectUrls = [];
+
+      const items = await getAllVideos();
+      const search = (searchEl?.value || '').trim().toLowerCase();
+
+      const filtered = items.filter(item =>
+        !search ||
+        item.title.toLowerCase().includes(search) ||
+        item.author.toLowerCase().includes(search) ||
+        (item.desc || '').toLowerCase().includes(search)
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1 / -1;text-align:center;color:var(--text-muted);padding:2rem;">
+          ატვირთული ვიდეოები ჯერ არ არის. გამოიყენეთ ზემოთ მოცემული ფორმა!
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const blobUrl = URL.createObjectURL(item.blob);
+        videoObjectUrls.push(blobUrl);
+        return `
+          <article class="bio-card">
+            <div style="padding:0.75rem 0.75rem 0;">
+              <video controls style="width:100%;border-radius:10px;background:#0f172a;max-height:220px;" src="${blobUrl}"></video>
+            </div>
+            <div class="bio-body">
+              <h3>${item.title}</h3>
+              <div class="bio-role">👤 ავტორი: ${item.author}</div>
+              ${item.desc ? `<p>${item.desc}</p>` : ''}
+              <div style="font-size:0.78rem;color:var(--text-muted);">📅 ${item.date} • 📁 ${escapeHtml(item.fileName || 'video.mp4')}</div>
+              <div class="upload-actions">
+                <a href="${blobUrl}" download="${escapeHtml(item.fileName || 'video.mp4')}" class="btn btn-outline" style="padding:0.45rem 0.85rem;font-size:0.82rem;">⬇️ ჩამოტვირთვა</a>
+                ${adminAuthenticated ? `<button class="btn btn-danger" style="padding:0.45rem 0.7rem;font-size:0.8rem;" onclick="deleteUploadedVideo('${item.id}')">🗑️</button>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.deleteUploadedVideo = async function(id) {
+      await deleteVideoRecord(id);
+      renderVideos();
+    };
+
+    const vidForm = document.getElementById('video-upload-form');
+    const vidFileInput = document.getElementById('vid-file');
+    const vidFileName = document.getElementById('vid-file-name');
+    if (vidFileInput && vidFileName) {
+      vidFileInput.addEventListener('change', () => {
+        vidFileName.textContent = vidFileInput.files?.[0]?.name || 'ფაილი არ არის არჩეული';
+      });
+    }
+    if (vidForm) {
+      vidForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('vid-title').value.trim();
+        const author = document.getElementById('vid-author').value.trim();
+        const file = vidFileInput?.files?.[0];
+        const desc = document.getElementById('vid-desc').value.trim();
+        const msg = document.getElementById('vid-msg');
+        if (!title || !author || !file) return;
+
+        if (msg) msg.textContent = '⏳ ვიდეო ინახება...';
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        try {
+          await saveVideoRecord({
+            id: 'vid-' + Date.now(),
+            title,
+            author,
+            desc,
+            fileName: file.name,
+            blob: file,
+            date: dateStr,
+            createdAt: Date.now()
+          });
+          vidForm.reset();
+          if (vidFileName) vidFileName.textContent = 'ფაილი არ არის არჩეული';
+          if (msg) {
+            msg.style.color = 'var(--success)';
+            msg.textContent = '✅ ვიდეო წარმატებით აიტვირთა!';
+            setTimeout(() => { msg.textContent = ''; }, 3000);
+          }
+          renderVideos();
+        } catch (err) {
+          console.error('Video upload failed:', err);
+          if (msg) {
+            msg.style.color = 'var(--danger)';
+            msg.textContent = '❌ ვიდეოს შენახვა ვერ მოხერხდა.';
+          }
+        }
+      });
+    }
+
+    const vidSearch = document.getElementById('vid-search');
+    if (vidSearch) vidSearch.addEventListener('input', renderVideos);
+
+    const clearVidBtn = document.getElementById('clear-vid-btn');
+    if (clearVidBtn) {
+      clearVidBtn.addEventListener('click', async () => {
+        await clearAllVideos();
+        renderVideos();
+      });
+    }
+
+    // ===== 12.5 რესურსები / ლიტერატურა (ადმინის ატვირთვით) =====
+    const RESOURCES_KEY = 'contest_resources_v1';
+    const RESOURCE_STORE_NAME = 'resource_files';
+
+    function openResourceDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(VIDEO_DB_NAME, 2);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(VIDEO_STORE_NAME)) {
+            db.createObjectStore(VIDEO_STORE_NAME, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(RESOURCE_STORE_NAME)) {
+            db.createObjectStore(RESOURCE_STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function loadResources() {
+      try {
+        return JSON.parse(localStorage.getItem(RESOURCES_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveResources(items) {
+      try {
+        localStorage.setItem(RESOURCES_KEY, JSON.stringify(items));
+      } catch (e) {
+        console.error('Failed to save resources:', e);
+      }
+    }
+
+    async function saveResourceFile(id, file) {
+      const db = await openResourceDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(RESOURCE_STORE_NAME, 'readwrite');
+        tx.objectStore(RESOURCE_STORE_NAME).put({ id, fileName: file.name, blob: file });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getResourceFile(id) {
+      try {
+        const db = await openResourceDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(RESOURCE_STORE_NAME, 'readonly');
+          const req = tx.objectStore(RESOURCE_STORE_NAME).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        console.error('Failed to load resource file:', e);
+        return null;
+      }
+    }
+
+    async function deleteResourceFile(id) {
+      try {
+        const db = await openResourceDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(RESOURCE_STORE_NAME, 'readwrite');
+          tx.objectStore(RESOURCE_STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        console.error('Failed to delete resource file:', e);
+      }
+    }
+
+    async function renderResources() {
+      const adminBox = document.getElementById('resources-admin-box');
+      const lockedBox = document.getElementById('resources-locked-box');
+      if (adminBox) adminBox.style.display = adminAuthenticated ? 'block' : 'none';
+      if (lockedBox) lockedBox.style.display = adminAuthenticated ? 'none' : 'flex';
+
+      const grid = document.getElementById('resources-grid');
+      const searchEl = document.getElementById('res-search');
+      if (!grid) return;
+
+      const search = (searchEl?.value || '').trim().toLowerCase();
+      const items = loadResources().filter(item =>
+        !search ||
+        (item.title || '').toLowerCase().includes(search) ||
+        (item.category || '').toLowerCase().includes(search) ||
+        (item.desc || '').toLowerCase().includes(search)
+      );
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1 / -1;text-align:center;color:var(--text-muted);padding:2rem;">
+          რესურსები ჯერ არ არის დამატებული.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <article class="bio-card">
+          <div class="bio-body">
+            <span class="field-tag" style="width:fit-content;">${escapeHtml(item.category || 'ლიტერატურა')}</span>
+            <h3>${escapeHtml(item.title)}</h3>
+            ${item.desc ? `<p>${escapeHtml(item.desc)}</p>` : ''}
+            <div style="font-size:0.78rem;color:var(--text-muted);">📅 ${escapeHtml(item.date || '')}${item.fileName ? ` • 📁 ${escapeHtml(item.fileName)}` : ''}</div>
+            <div class="upload-actions">
+              ${item.fileId ? `<a id="res-dl-${item.id}" class="btn btn-accent" style="padding:0.45rem 0.85rem;font-size:0.82rem;">⬇️ ფაილის ჩამოტვირთვა</a>` : ''}
+              ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.45rem 0.85rem;font-size:0.82rem;">🔗 ბმული ↗</a>` : ''}
+              ${adminAuthenticated ? `<button class="btn btn-danger" style="padding:0.45rem 0.7rem;font-size:0.8rem;" onclick="deleteResourceItem('${item.id}')">🗑️</button>` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      items.filter(i => i.fileId).forEach(async (item) => {
+        const rec = await getResourceFile(item.fileId);
+        const dlEl = document.getElementById(`res-dl-${item.id}`);
+        if (rec && dlEl) {
+          const url = URL.createObjectURL(rec.blob);
+          dlEl.href = url;
+          dlEl.download = rec.fileName || 'resource';
+        }
+      });
+    }
+
+    window.deleteResourceItem = async function(id) {
+      if (!adminAuthenticated) return;
+      const items = loadResources();
+      const target = items.find(i => i.id === id);
+      if (target?.fileId) await deleteResourceFile(target.fileId);
+      saveResources(items.filter(i => i.id !== id));
+      renderResources();
+    };
+
+    const resForm = document.getElementById('resource-upload-form');
+    const resFileInput = document.getElementById('res-file');
+    const resFileName = document.getElementById('res-file-name');
+    if (resFileInput && resFileName) {
+      resFileInput.addEventListener('change', () => {
+        resFileName.textContent = resFileInput.files?.[0]?.name || 'ფაილი არ არის არჩეული';
+      });
+    }
+    if (resForm) {
+      resForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!adminAuthenticated) return;
+        const title = document.getElementById('res-title').value.trim();
+        const category = document.getElementById('res-category').value.trim() || 'ლიტერატურა';
+        const url = document.getElementById('res-url').value.trim();
+        const file = resFileInput?.files?.[0];
+        const desc = document.getElementById('res-desc').value.trim();
+        const msg = document.getElementById('res-msg');
+        if (!title || (!url && !file)) return;
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        let fileId = null;
+        let fileName = '';
+        if (file) {
+          fileId = 'resfile-' + Date.now();
+          fileName = file.name;
+          await saveResourceFile(fileId, file);
+        }
+
+        const items = loadResources();
+        items.unshift({ id: 'res-' + Date.now(), title, category, url, fileId, fileName, desc, date: dateStr });
+        saveResources(items);
+
+        resForm.reset();
+        if (resFileName) resFileName.textContent = 'ფაილი არ არის არჩეული';
+        if (msg) {
+          msg.textContent = '✅ რესურსი წარმატებით შეინახა!';
+          setTimeout(() => { msg.textContent = ''; }, 3000);
+        }
+        renderResources();
+      });
+    }
+
+    const resSearch = document.getElementById('res-search');
+    if (resSearch) resSearch.addEventListener('input', renderResources);
+
+    const resOpenAdminBtn = document.getElementById('res-open-admin-btn');
+    if (resOpenAdminBtn) {
+      resOpenAdminBtn.addEventListener('click', () => {
+        switchTab('admin-tab');
+        setTimeout(() => {
+          const pinInput = document.getElementById('admin-pin-input');
+          if (pinInput) pinInput.focus();
+        }, 50);
+      });
+    }
+
+    // ===== 13. ადმინის ჩანართი (PIN ავტორიზაცია + რედაქტირება და წაშლა) =====
+    const ADMIN_PIN_KEY = 'leaders_admin_pin_v1';
+    const DEFAULT_ADMIN_PIN = '1234';
+    let adminAuthenticated = false;
+
+    function getAdminPin() {
+      try {
+        return localStorage.getItem(ADMIN_PIN_KEY) || DEFAULT_ADMIN_PIN;
+      } catch {
+        return DEFAULT_ADMIN_PIN;
+      }
+    }
+
+    function setAdminPin(newPin) {
+      try {
+        localStorage.setItem(ADMIN_PIN_KEY, newPin);
+      } catch (e) {
+        console.error('Failed to save admin PIN:', e);
+      }
+    }
+
+    const adminLoginForm = document.getElementById('admin-login-form');
+    const adminPinInput = document.getElementById('admin-pin-input');
+    const adminLoginError = document.getElementById('admin-login-error');
+    const adminLogoutBtn = document.getElementById('admin-logout-btn');
+    const adminChangePinForm = document.getElementById('admin-change-pin-form');
+    const adminNewPinInput = document.getElementById('admin-new-pin-input');
+    const adminPinMsg = document.getElementById('admin-pin-msg');
+
+    if (adminLoginForm) {
+      adminLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = (adminPinInput?.value || '').trim();
+        if (entered === getAdminPin()) {
+          adminAuthenticated = true;
+          if (adminLoginError) adminLoginError.style.display = 'none';
+          if (adminPinInput) adminPinInput.value = '';
+          renderAdminTab();
+        } else if (adminLoginError) {
+          adminLoginError.style.display = 'block';
+        }
+      });
+    }
+
+    if (adminLogoutBtn) {
+      adminLogoutBtn.addEventListener('click', () => {
+        adminAuthenticated = false;
+        if (adminPinMsg) adminPinMsg.textContent = '';
+        renderAdminTab();
+      });
+    }
+
+    if (adminChangePinForm) {
+      adminChangePinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!adminAuthenticated) return;
+        const newPin = (adminNewPinInput?.value || '').trim();
+        if (newPin.length < 4) return;
+        setAdminPin(newPin);
+        if (adminNewPinInput) adminNewPinInput.value = '';
+        if (adminPinMsg) {
+          adminPinMsg.style.color = 'var(--success)';
+          adminPinMsg.textContent = '✅ ახალი PIN-კოდი შენახულია!';
+          setTimeout(() => { adminPinMsg.textContent = ''; }, 3000);
+        }
+      });
+    }
+
+    const adminSectionSelect = document.getElementById('admin-section-select');
+    if (adminSectionSelect) {
+      adminSectionSelect.addEventListener('change', renderAdminTab);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function renderAdminTab() {
+      const loginBox = document.getElementById('admin-login-box');
+      const panelContent = document.getElementById('admin-panel-content');
+      if (!adminAuthenticated) {
+        if (loginBox) loginBox.style.display = 'block';
+        if (panelContent) panelContent.style.display = 'none';
+        return;
+      }
+      if (loginBox) loginBox.style.display = 'none';
+      if (panelContent) panelContent.style.display = 'block';
+
+      const thead = document.getElementById('admin-thead');
+      const tbody = document.getElementById('admin-tbody');
+      if (!thead || !tbody) return;
+
+      const section = adminSectionSelect?.value || 'bank';
+
+      if (section === 'bank') {
+        const items = loadBank();
+        thead.innerHTML = `<tr><th>მონაწილე</th><th>ჯგუფი</th><th>ქულა</th><th>ბეიჯი</th><th>ქმედება</th></tr>`;
+        if (!items.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:1.5rem;">ჩანაწერები არ არის.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = items.map(r => `
+          <tr>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${escapeHtml(r.studentClass)}</td>
+            <td>${r.score}/${r.total} (${r.percent}%)</td>
+            <td>${escapeHtml(r.badge)}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.78rem;" onclick="adminEditItem('bank','${r.id}')">✏️ რედაქტირება</button>
+              <button class="btn btn-danger" style="padding:0.25rem 0.55rem;font-size:0.78rem;" onclick="adminDeleteItem('bank','${r.id}')">🗑️</button>
+            </td>
+          </tr>
+        `).join('');
+        return;
+      }
+
+      if (section === 'contest') {
+        const items = loadContestSubmissions();
+        thead.innerHTML = `<tr><th>მონაწილე</th><th>სტატუსი</th><th>თემა</th><th>იდეა</th><th>ქმედება</th></tr>`;
+        if (!items.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:1.5rem;">განაცხადები არ არის.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = items.map(i => `
+          <tr>
+            <td><strong>${escapeHtml(i.name)}</strong></td>
+            <td>${escapeHtml(i.role)}</td>
+            <td>${escapeHtml(i.hero)}</td>
+            <td>${escapeHtml(i.idea)}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.78rem;" onclick="adminEditItem('contest','${i.id}')">✏️ რედაქტირება</button>
+              <button class="btn btn-danger" style="padding:0.25rem 0.55rem;font-size:0.78rem;" onclick="adminDeleteItem('contest','${i.id}')">🗑️</button>
+            </td>
+          </tr>
+        `).join('');
+        return;
+      }
+
+      if (section === 'library') {
+        const items = loadLibrary();
+        thead.innerHTML = `<tr><th>სათაური</th><th>ავტორი</th><th>თემა</th><th>ბმული / ფაილი</th><th>ქმედება</th></tr>`;
+        if (!items.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:1.5rem;">ანიმაციები არ არის.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = items.map(i => `
+          <tr>
+            <td><strong>${escapeHtml(i.title)}</strong></td>
+            <td>${escapeHtml(i.author)}</td>
+            <td>${escapeHtml(i.hero)}</td>
+            <td>${i.videoId ? '📁 ატვირთული ვიდეო' : escapeHtml(i.url || '—')}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.78rem;" onclick="adminEditItem('library','${i.id}')">✏️ რედაქტირება</button>
+              <button class="btn btn-danger" style="padding:0.25rem 0.55rem;font-size:0.78rem;" onclick="adminDeleteItem('library','${i.id}')">🗑️</button>
+            </td>
+          </tr>
+        `).join('');
+        return;
+      }
+
+      const items = await getAllVideos();
+      thead.innerHTML = `<tr><th>სათაური</th><th>ავტორი</th><th>ფაილი</th><th>თარიღი</th><th>ქმედება</th></tr>`;
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:1.5rem;">ვიდეოები არ არის.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = items.map(v => `
+        <tr>
+          <td><strong>${escapeHtml(v.title)}</strong></td>
+          <td>${escapeHtml(v.author)}</td>
+          <td>${escapeHtml(v.fileName || 'video.mp4')}</td>
+          <td>${escapeHtml(v.date)}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.78rem;" onclick="adminEditItem('videos','${v.id}')">✏️ რედაქტირება</button>
+            <button class="btn btn-danger" style="padding:0.25rem 0.55rem;font-size:0.78rem;" onclick="adminDeleteItem('videos','${v.id}')">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.adminDeleteItem = async function(section, id) {
+      if (section === 'bank') {
+        saveBank(loadBank().filter(r => r.id !== id));
+      } else if (section === 'contest') {
+        saveContestSubmissions(loadContestSubmissions().filter(i => i.id !== id));
+      } else if (section === 'library') {
+        const items = loadLibrary();
+        const target = items.find(i => i.id === id);
+        if (target && target.videoId) {
+          try { await deleteVideoRecord(target.videoId); } catch (e) { console.error(e); }
+        }
+        saveLibrary(items.filter(i => i.id !== id));
+      } else if (section === 'videos') {
+        await deleteVideoRecord(id);
+      }
+      renderAdminTab();
+    };
+
+    window.adminEditItem = async function(section, id) {
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modal = document.getElementById('ai-modal');
+      if (!modalTitle || !modalBody || !modal) return;
+
+      if (section === 'bank') {
+        const items = loadBank();
+        const item = items.find(r => r.id === id);
+        if (!item) return;
+        modalTitle.textContent = '✏️ ჩანაწერის რედაქტირება';
+        modalBody.innerHTML = `
+          <div class="form-group"><label>მონაწილე</label><input id="ed-name" class="form-control" value="${escapeHtml(item.name)}" /></div>
+          <div class="form-group"><label>ჯგუფი</label><input id="ed-class" class="form-control" value="${escapeHtml(item.studentClass)}" /></div>
+          <div class="form-group"><label>ბეიჯი</label><input id="ed-badge" class="form-control" value="${escapeHtml(item.badge)}" /></div>
+          <button class="btn btn-accent" id="ed-save-btn">💾 შენახვა</button>
+        `;
+        modal.classList.add('open');
+        document.getElementById('ed-save-btn').onclick = () => {
+          item.name = document.getElementById('ed-name').value.trim() || item.name;
+          item.studentClass = document.getElementById('ed-class').value.trim() || item.studentClass;
+          item.badge = document.getElementById('ed-badge').value.trim() || item.badge;
+          saveBank(items);
+          modal.classList.remove('open');
+          renderAdminTab();
+        };
+        return;
+      }
+
+      if (section === 'contest') {
+        const items = loadContestSubmissions();
+        const item = items.find(i => i.id === id);
+        if (!item) return;
+        modalTitle.textContent = '✏️ განაცხადის რედაქტირება';
+        modalBody.innerHTML = `
+          <div class="form-group"><label>მონაწილე</label><input id="ed-name" class="form-control" value="${escapeHtml(item.name)}" /></div>
+          <div class="form-group"><label>სტატუსი</label><input id="ed-role" class="form-control" value="${escapeHtml(item.role)}" /></div>
+          <div class="form-group"><label>იდეა</label><textarea id="ed-idea" class="form-control" rows="3">${escapeHtml(item.idea)}</textarea></div>
+          <button class="btn btn-accent" id="ed-save-btn">💾 შენახვა</button>
+        `;
+        modal.classList.add('open');
+        document.getElementById('ed-save-btn').onclick = () => {
+          item.name = document.getElementById('ed-name').value.trim() || item.name;
+          item.role = document.getElementById('ed-role').value.trim() || item.role;
+          item.idea = document.getElementById('ed-idea').value.trim() || item.idea;
+          saveContestSubmissions(items);
+          modal.classList.remove('open');
+          renderAdminTab();
+        };
+        return;
+      }
+
+      if (section === 'library') {
+        const items = loadLibrary();
+        const item = items.find(i => i.id === id);
+        if (!item) return;
+        modalTitle.textContent = '✏️ ანიმაციის რედაქტირება';
+        modalBody.innerHTML = `
+          <div class="form-group"><label>სათაური</label><input id="ed-title" class="form-control" value="${escapeHtml(item.title)}" /></div>
+          <div class="form-group"><label>ავტორი</label><input id="ed-author" class="form-control" value="${escapeHtml(item.author)}" /></div>
+          <div class="form-group"><label>აღწერა</label><textarea id="ed-desc" class="form-control" rows="3">${escapeHtml(item.desc || '')}</textarea></div>
+          <button class="btn btn-accent" id="ed-save-btn">💾 შენახვა</button>
+        `;
+        modal.classList.add('open');
+        document.getElementById('ed-save-btn').onclick = () => {
+          item.title = document.getElementById('ed-title').value.trim() || item.title;
+          item.author = document.getElementById('ed-author').value.trim() || item.author;
+          item.desc = document.getElementById('ed-desc').value.trim();
+          saveLibrary(items);
+          modal.classList.remove('open');
+          renderAdminTab();
+        };
+        return;
+      }
+
+      const items = await getAllVideos();
+      const item = items.find(v => v.id === id);
+      if (!item) return;
+      modalTitle.textContent = '✏️ ვიდეოს რედაქტირება';
+      modalBody.innerHTML = `
+        <div class="form-group"><label>სათაური</label><input id="ed-title" class="form-control" value="${escapeHtml(item.title)}" /></div>
+        <div class="form-group"><label>ავტორი</label><input id="ed-author" class="form-control" value="${escapeHtml(item.author)}" /></div>
+        <div class="form-group"><label>აღწერა</label><textarea id="ed-desc" class="form-control" rows="3">${escapeHtml(item.desc || '')}</textarea></div>
+        <button class="btn btn-accent" id="ed-save-btn">💾 შენახვა</button>
+      `;
+      modal.classList.add('open');
+      document.getElementById('ed-save-btn').onclick = async () => {
+        item.title = document.getElementById('ed-title').value.trim() || item.title;
+        item.author = document.getElementById('ed-author').value.trim() || item.author;
+        item.desc = document.getElementById('ed-desc').value.trim();
+        await saveVideoRecord(item);
+        modal.classList.remove('open');
+        renderAdminTab();
+      };
+    };
+
+    loadBank();
+    applyContestDeadline();
+    renderResources();
+    initSharedPhotos();
+  </script>
+</body>
+</html>
